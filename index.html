@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VSTEP Writing Task 1: Formal and Informal Letters</title>
+<style>
+:root{
+  --bg:#0f172a; --panel:#ffffff; --ink:#1e293b; --muted:#64748b;
+  --brand:#4f46e5; --brand2:#7c3aed; --accent:#0ea5e9;
+  --ok:#16a34a; --okbg:#dcfce7; --bad:#dc2626; --badbg:#fee2e2;
+  --warn:#d97706; --warnbg:#fef3c7; --line:#e2e8f0; --soft:#f8fafc;
+  --formal:#2563eb; --formalbg:#dbeafe; --informal:#db2777; --informalbg:#fce7f3;
+  --fs:16px; --radius:16px; --shadow:0 10px 30px rgba(15,23,42,.08);
+  --hl-greet:#fde68a; --hl-open:#bfdbfe; --hl-p1:#bbf7d0; --hl-p2:#c7d2fe; --hl-p3:#fbcfe8; --hl-con:#fed7aa; --hl-close:#a5f3fc; --hl-sign:#ddd6fe; --hl-vocab:#fef08a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:var(--fs); line-height:1.6; color:var(--ink);
+  background:linear-gradient(135deg,#eef2ff 0%,#f5f3ff 40%,#ecfeff 100%);
+  background-attachment:fixed;
+}
+h1,h2,h3,h4{line-height:1.25;color:#0f172a}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header.top{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(120deg,var(--brand),var(--brand2));
+  color:#fff;box-shadow:0 4px 20px rgba(79,70,229,.35);
+}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.brand .logo{
+  width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);
+  display:grid;place-items:center;font-size:22px;flex:none;
+}
+.brand small{display:block;font-weight:500;opacity:.9;font-size:.72rem}
+.top .tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tbtn{
+  border:0;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;
+  border-radius:10px;padding:8px 11px;font-size:.85rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;transition:.15s;
+}
+.tbtn:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}
+.tbtn.danger{background:rgba(255,80,80,.35)}
+.tbtn.danger:hover{background:rgba(255,80,80,.6)}
+.scorechip{
+  background:rgba(255,255,255,.95);color:var(--brand);font-weight:800;
+  border-radius:999px;padding:6px 14px;font-size:.85rem;white-space:nowrap;
+}
+/* Progress */
+.progress-wrap{background:rgba(255,255,255,.25);height:8px;width:100%}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#a7f3d0);transition:width .5s ease}
+
+/* Nav */
+nav.sections{
+  position:sticky;top:60px;z-index:40;background:rgba(255,255,255,.9);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+nav.sections .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:thin}
+nav.sections button{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:600;
+  white-space:nowrap;cursor:pointer;transition:.15s;flex:none;
+}
+nav.sections button:hover{border-color:var(--brand);color:var(--brand)}
+nav.sections button.active{background:var(--brand);border-color:var(--brand);color:#fff}
+nav.sections button .dot{color:var(--ok);font-weight:900}
+
+/* Sections */
+main{padding:24px 0 60px}
+.lesson-section{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:26px;margin:0 0 26px;
+  animation:fade .5s ease;scroll-margin-top:120px;
+}
+.lesson-section.hidden{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sec-num{
+  width:44px;height:44px;flex:none;border-radius:12px;font-weight:800;font-size:1.1rem;
+  display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));
+}
+.sec-head h2{margin:0;font-size:1.45rem}
+.sec-sub{color:var(--muted);margin:2px 0 18px;font-size:.95rem}
+.section-nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:18px;border-top:1px dashed var(--line)}
+
+/* Generic UI */
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.02em}
+.pill.f{background:var(--formalbg);color:var(--formal)}
+.pill.i{background:var(--informalbg);color:var(--informal)}
+.pill.open{background:#e0f2fe;color:#0369a1}.pill.body{background:#dcfce7;color:#15803d}.pill.close{background:#f3e8ff;color:#7e22ce}
+.btn{
+  border:0;cursor:pointer;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
+  border-radius:12px;padding:11px 20px;font-size:.95rem;font-weight:700;transition:.15s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(79,70,229,.3)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.sm{padding:7px 13px;font-size:.82rem;border-radius:10px}
+.btn.gray{background:#e2e8f0;color:#334155}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+
+/* Objectives / lists */
+ul.clean{list-style:none;padding:0;margin:10px 0}
+ul.clean li{padding:7px 0 7px 30px;position:relative}
+ul.clean li:before{content:"✓";position:absolute;left:0;top:6px;color:var(--ok);font-weight:900}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+@media(max-width:680px){.obj-grid{grid-template-columns:1fr}}
+.callout{border-left:5px solid var(--warn);background:var(--warnbg);border-radius:10px;padding:14px 16px;margin:14px 0}
+.callout.tip{border-color:var(--accent);background:#e0f2fe}
+.callout.note{border-color:var(--brand);background:#eef2ff}
+
+/* Tables */
+table.cmp{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;overflow:hidden;border-radius:12px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--brand);color:#fff}
+table.cmp tbody tr:nth-child(even){background:var(--soft)}
+table.cmp td:first-child{font-weight:700;background:#f1f5f9}
+.tbl-scroll{overflow-x:auto}
+
+/* Activity */
+.activity{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;background:#fff}
+.activity .q-head{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:4px}
+.activity .q-head .badge{font-size:.7rem;background:var(--brand);color:#fff;padding:2px 8px;border-radius:999px;font-weight:700}
+.qitem{margin:14px 0;padding:12px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.qitem .qtext{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--line);
+  border-radius:10px;cursor:pointer;background:#fff;transition:.12s;
+}
+.opt:hover{border-color:var(--brand);background:var(--soft)}
+.opt input{accent-color:var(--brand);width:17px;height:17px;flex:none}
+.opt.correct{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.locked{cursor:default;pointer-events:none}
+select.gap,select.mini{
+  border:1.5px solid var(--brand);border-radius:8px;padding:3px 8px;font-size:.95em;
+  background:#fff;color:var(--ink);font-weight:600;margin:0 2px;
+}
+select.gap.correct{border-color:var(--ok);background:var(--okbg)}
+select.gap.wrong{border-color:var(--bad);background:var(--badbg)}
+input.txt{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.95em;width:100%;font-family:inherit}
+input.txt:focus,textarea:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+input.txt.correct{border-color:var(--ok);background:var(--okbg)}
+input.txt.wrong{border-color:var(--bad);background:var(--badbg)}
+.feedback{margin-top:12px;padding:11px 14px;border-radius:10px;font-size:.92rem;display:none}
+.feedback.show{display:block;animation:fade .3s}
+.feedback.good{background:var(--okbg);color:#166534;border:1px solid #86efac}
+.feedback.partial{background:var(--warnbg);color:#92400e;border:1px solid #fcd34d}
+.feedback.bad{background:var(--badbg);color:#991b1b;border:1px solid #fca5a5}
+.explain{margin-top:8px;font-size:.88rem;color:var(--muted)}
+.explain b{color:var(--ink)}
+.result-score{font-weight:800}
+
+/* Classify chips */
+.chip-pool{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.classify-item{
+  display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);
+  border-radius:10px;padding:8px 12px;flex-wrap:wrap;
+}
+.classify-item .label{font-weight:600;flex:1;min-width:120px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 12px;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--muted)}
+.seg button.sel{color:#fff}
+.seg button.sel.fsel{background:var(--formal)}
+.seg button.sel.isel{background:var(--informal)}
+.seg button.sel.gsel{background:var(--brand)}
+.classify-item.right{outline:2px solid var(--ok)}
+.classify-item.wrongi{outline:2px solid var(--bad)}
+
+/* Order (drag) */
+.order-list{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.order-list li{
+  background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;
+  display:flex;align-items:center;gap:10px;cursor:grab;transition:.12s;
+}
+.order-list li.dragging{opacity:.4}
+.order-list li.over{border-color:var(--brand);background:var(--soft)}
+.order-list li .grip{color:var(--muted);font-size:1.1rem;cursor:grab}
+.order-list li .txt{flex:1}
+.order-list li .num{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.8rem;flex:none}
+.order-list li.correct{border-color:var(--ok);background:var(--okbg)}
+.order-list li.wrong{border-color:var(--bad);background:var(--badbg)}
+.ord-btns{display:flex;flex-direction:column;gap:2px}
+.ord-btns button{border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;width:24px;height:20px;line-height:1;font-size:.7rem}
+
+/* Match */
+.match-row{display:flex;align-items:center;gap:12px;margin:8px 0;flex-wrap:wrap}
+.match-row .left{flex:1;min-width:160px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+
+/* Flashcards */
+.flash-stage{perspective:1200px;max-width:460px;margin:16px auto}
+.flash{
+  position:relative;width:100%;min-height:230px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer;
+}
+.flash.flipped{transform:rotateY(180deg)}
+.flash-face{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:22px;
+  display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow);
+}
+.flash-front{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;text-align:center}
+.flash-front .word{font-size:1.6rem;font-weight:800}
+.flash-front .hint{opacity:.85;margin-top:8px;font-size:.85rem}
+.flash-back{background:#fff;border:1.5px solid var(--line);transform:rotateY(180deg);overflow:auto}
+.flash-back .row{margin:5px 0;font-size:.9rem}
+.flash-back .k{font-weight:700;color:var(--brand);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+.flash-ctrl{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.flash-count{font-weight:700;color:var(--muted)}
+.flash.learned .flash-front{background:linear-gradient(135deg,var(--ok),#22c55e)}
+
+/* Language bank */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.filters button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted)}
+.filters button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.lang-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:#fff}
+.lang-item .expr{font-weight:700;font-size:1.02rem}
+.lang-item .meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;align-items:center}
+.lang-item .fn{color:var(--muted);font-size:.85rem}
+.lang-item .vi{color:#7c3aed;font-size:.88rem;font-style:italic}
+.lang-item .ex{font-size:.86rem;color:var(--ink);background:var(--soft);border-radius:8px;padding:6px 10px;margin-top:6px}
+.copybtn{margin-left:auto}
+.copied{color:var(--ok);font-weight:700;font-size:.8rem;margin-left:8px}
+
+/* Highlight legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.legend span{font-size:.78rem;padding:3px 10px;border-radius:6px;font-weight:600}
+.hl{border-radius:4px;padding:1px 3px;cursor:pointer;position:relative;transition:.12s}
+.hl:hover{filter:brightness(.94);outline:1px dashed rgba(0,0,0,.3)}
+.hl-greet{background:var(--hl-greet)}.hl-open{background:var(--hl-open)}.hl-p1{background:var(--hl-p1)}.hl-p2{background:var(--hl-p2)}.hl-p3{background:var(--hl-p3)}.hl-con{background:var(--hl-con)}.hl-close{background:var(--hl-close)}.hl-sign{background:var(--hl-sign)}.hl-vocab{background:var(--hl-vocab)}
+.model-box{background:#fffdf7;border:1.5px solid #fcd34d;border-radius:12px;padding:16px 18px;margin:12px 0;white-space:pre-wrap;line-height:1.75}
+.model-box.hidden{display:none}
+.hl-off .hl{background:transparent!important}
+
+/* Planner + writing */
+.field{margin:10px 0}
+.field label{display:block;font-weight:600;font-size:.85rem;margin-bottom:4px;color:var(--ink)}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:.92rem}
+textarea{resize:vertical}
+.writing-area{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.writing-area.focus-mode{position:fixed;inset:0;z-index:200;border-radius:0;overflow:auto;padding:26px;max-width:100%}
+#writeText{width:100%;min-height:280px;font-size:1.02rem;line-height:1.7;border:1.5px solid var(--line);border-radius:10px;padding:14px}
+.wr-stats{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;text-align:center;min-width:84px}
+.stat small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+.stat.warnc{background:var(--badbg);color:var(--bad)}
+.stat.okc{background:var(--okbg);color:var(--ok)}
+.timer-big{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--brand)}
+.timer-big.low{color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.checklist label{display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer;font-size:.9rem}
+.checklist input{width:17px;height:17px;accent-color:var(--ok)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.compare-grid{grid-template-columns:1fr}}
+
+/* Rubric */
+.rubric-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rubric-row .rl{flex:1;font-weight:600;min-width:180px}
+.rubric-row .seg button{padding:5px 10px;font-size:.78rem}
+
+/* Completion */
+.done-hero{text-align:center;padding:20px}
+.done-hero .big{font-size:3rem}
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:20px 0}
+.stat-card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.stat-card .n{font-size:1.8rem;font-weight:800;color:var(--brand)}
+.stat-card .l{color:var(--muted);font-size:.82rem}
+.confetti{font-size:2rem;letter-spacing:6px}
+
+footer{background:var(--bg);color:#cbd5e1;text-align:center;padding:26px 16px;margin-top:40px}
+footer .credit{font-weight:800;color:#fff;font-size:1.05rem}
+footer .contact{margin-top:6px;font-size:1rem;color:#a5f3fc}
+
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:#0f172a;color:#fff;padding:12px 22px;border-radius:12px;font-weight:600;
+  box-shadow:var(--shadow);z-index:300;opacity:0;transition:.3s;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.hide{display:none!important}
+.center{text-align:center}
+kbd{background:#f1f5f9;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.8em}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">✉️</div>
+      <div>VSTEP Writing Task 1<small>Formal &amp; Informal Letters · B1</small></div>
+    </div>
+    <div class="tools">
+      <span class="scorechip" id="scoreChip">Score 0 / 0</span>
+      <button class="tbtn" onclick="fontSize(-1)" title="Smaller text">A−</button>
+      <button class="tbtn" onclick="fontSize(0)" title="Reset text size">A</button>
+      <button class="tbtn" onclick="fontSize(1)" title="Larger text">A+</button>
+      <button class="tbtn danger" onclick="resetLesson()" title="Reset the whole lesson">↺ Reset</button>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<nav class="sections"><div class="wrap" id="navWrap"></div></nav>
+
+<main><div class="wrap" id="app"><!--SECTIONS--></div></main>
+
+<footer>
+  <div class="credit">Bài học được thiết kế bởi Thầy Lê Quốc Thông</div>
+  <div class="contact">📞 Contact: 0961 923 983</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   VSTEP Writing Task 1 — Interactive Lesson
+   Self-contained. No external dependencies.
+   ============================================================ */
+"use strict";
+var STORE_KEY = "vstep_letter_lesson_v1";
+var state = { fs:16, scores:{}, done:{}, diag:null, plan:{}, writing:"", writePrompt:"", learned:[], rubric:{}, visited:{} };
+
+function load(){
+  try{ var s = JSON.parse(localStorage.getItem(STORE_KEY)); if(s) state = Object.assign(state, s); }catch(e){}
+  if(state.fs) document.documentElement.style.setProperty('--fs', state.fs+'px');
+}
+var _saveT;
+function save(){ clearTimeout(_saveT); _saveT=setTimeout(function(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }, 250); }
+
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove('show');},2200); }
+
+/* Font size */
+function fontSize(d){
+  if(d===0) state.fs=16; else state.fs=Math.max(13,Math.min(22,state.fs+d));
+  document.documentElement.style.setProperty('--fs', state.fs+'px'); save();
+}
+
+/* Reset */
+function resetLesson(){
+  if(confirm("Reset the whole lesson?\n\nThis will erase all your scores, saved writing, plans and progress. This cannot be undone.")){
+    localStorage.removeItem(STORE_KEY);
+    location.reload();
+  }
+}
+
+/* ---------- Scoring & progress ---------- */
+var TOTAL_ACTIVITIES = 0;           // registered graded activities
+var activityRegistry = {};          // id -> maxPoints
+function registerActivity(id, max){ if(!(id in activityRegistry)){ activityRegistry[id]=max; TOTAL_ACTIVITIES++; } }
+function setScore(id, earned, max){
+  state.scores[id] = {e:earned, m:max};
+  state.done[id] = true;
+  save(); updateProgress();
+}
+function totals(){
+  var e=0,m=0; for(var k in state.scores){ e+=state.scores[k].e; m+=state.scores[k].m; }
+  return {e:e,m:m};
+}
+function updateProgress(){
+  var t=totals();
+  document.getElementById('scoreChip').textContent = "Score "+t.e+" / "+t.m;
+  // progress = fraction of registered activities completed
+  var doneCount=0; for(var k in activityRegistry){ if(state.done[k]) doneCount++; }
+  var totalUnits = TOTAL_ACTIVITIES || 1;
+  var pct = Math.round((doneCount/totalUnits)*100);
+  document.getElementById('progressBar').style.width = pct+"%";
+  // refresh nav dots
+  document.querySelectorAll('nav.sections button').forEach(function(b){
+    var sid=b.dataset.target; var dot=b.querySelector('.dot');
+    if(sectionComplete(sid)){ if(!dot){ b.insertAdjacentHTML('beforeend',' <span class="dot">✓</span>'); } }
+    else if(dot){ dot.remove(); }
+  });
+  return pct;
+}
+/* map activity ids -> sections for dot display */
+function sectionComplete(secId){
+  var ids = SECTION_ACTIVITIES[secId]; if(!ids||!ids.length) return !!state.visited[secId] && false;
+  return ids.every(function(id){ return state.done[id]; });
+}
+var SECTION_ACTIVITIES = {}; // filled as activities render
+
+/* Utility: shuffle */
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function norm(s){ return String(s).toLowerCase().replace(/[’']/g,"'").replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim(); }
+
+/* track which section an activity belongs to (for dots) */
+function tagActivity(secId,id){ if(!SECTION_ACTIVITIES[secId]) SECTION_ACTIVITIES[secId]=[]; if(SECTION_ACTIVITIES[secId].indexOf(id)<0) SECTION_ACTIVITIES[secId].push(id); }
+
+/* =========================================================
+   ACTIVITY RENDERERS
+   Each mounts into an element and wires submit/retry/score.
+   ========================================================= */
+
+/* ---- Multiple choice (single or multi) & True/False batch ---- */
+function MCQ(host, spec){
+  // spec: {id, sec, intro, questions:[{q, options:[...], correct:index|[indices], explain, multi, shuffle}]}
+  registerActivity(spec.id, spec.questions.length); tagActivity(spec.sec, spec.id);
+  var el=document.createElement('div'); el.className='activity'; el.id='act-'+spec.id;
+  var html='<div class="q-head"><span class="badge">Quiz</span> '+(spec.title||'Choose the correct answer')+'</div>';
+  if(spec.intro) html+='<p class="sec-sub" style="margin:4px 0">'+spec.intro+'</p>';
+  el._q = spec.questions.map(function(q){
+    var order = q.options.map(function(_,i){return i;});
+    if(q.shuffle!==false) order=shuffle(order);
+    return {q:q, order:order};
+  });
+  el._q.forEach(function(item,qi){
+    var q=item.q; var type=q.multi?'checkbox':'radio';
+    html+='<div class="qitem" data-qi="'+qi+'"><div class="qtext">'+(qi+1)+'. '+q.q+'</div><div class="opts">';
+    item.order.forEach(function(oi){
+      html+='<label class="opt"><input type="'+type+'" name="'+spec.id+'-'+qi+'" value="'+oi+'"><span>'+q.options[oi]+'</span></label>';
+    });
+    html+='</div></div>';
+  });
+  html+='<div class="btn-row"><button class="btn sm" data-act="submit">Check answers</button><button class="btn sm ghost hide" data-act="retry">Try again</button></div>';
+  html+='<div class="feedback"></div>';
+  el.innerHTML=html;
+  wireMCQ(el, spec);
+  host.appendChild(el);
+  return el;
+}
+function wireMCQ(el, spec){
+  var fb=el.querySelector('.feedback');
+  el.querySelector('[data-act="submit"]').onclick=function(){
+    var earned=0, total=el._q.length;
+    el._q.forEach(function(item,qi){
+      var q=item.q;
+      var checked=Array.prototype.map.call(el.querySelectorAll('input[name="'+spec.id+'-'+qi+'"]:checked'),function(i){return +i.value;});
+      var correct = Array.isArray(q.correct)?q.correct.slice().sort():[q.correct];
+      var ok = checked.slice().sort().join(',')===correct.join(',');
+      if(ok) earned++;
+      el.querySelectorAll('#act-'+spec.id+' [data-qi="'+qi+'"] .opt').forEach(function(opt){
+        var inp=opt.querySelector('input'); var v=+inp.value; opt.classList.add('locked'); inp.disabled=true;
+        if(correct.indexOf(v)>=0) opt.classList.add('correct');
+        else if(inp.checked) opt.classList.add('wrong');
+      });
+      var qit=el.querySelector('[data-qi="'+qi+'"]');
+      if(q.explain){ var ex=document.createElement('div'); ex.className='explain'; ex.innerHTML='<b>'+(ok?'✓ Correct.':'✗ Not quite.')+'</b> '+q.explain; qit.appendChild(ex); }
+    });
+    setScore(spec.id, earned, total);
+    fb.className='feedback show '+(earned===total?'good':earned>0?'partial':'bad');
+    fb.innerHTML='<span class="result-score">You scored '+earned+' / '+total+'.</span> '+(earned===total?'Excellent work! 🎉':'Review the highlighted answers and explanations below.');
+    el.querySelector('[data-act="submit"]').classList.add('hide');
+    el.querySelector('[data-act="retry"]').classList.remove('hide');
+  };
+  el.querySelector('[data-act="retry"]').onclick=function(){ rerenderMCQ(el, spec); };
+}
+function rerenderMCQ(el, spec){
+  var host=el.parentNode, next=el.nextSibling; el.remove();
+  var neo=MCQ(document.createElement('div'), spec);
+  host.insertBefore(neo, next);
+}
+
+/* ---- True/False batch ---- */
+function TF(host, spec){
+  // spec:{id,sec,title,statements:[{t, a:true/false, e}]}
+  registerActivity(spec.id, spec.statements.length); tagActivity(spec.sec, spec.id);
+  var el=document.createElement('div'); el.className='activity'; el.id='act-'+spec.id;
+  var html='<div class="q-head"><span class="badge">True / False</span> '+(spec.title||'True or False?')+'</div>';
+  spec.statements.forEach(function(s,i){
+    html+='<div class="qitem" data-qi="'+i+'"><div class="qtext">'+(i+1)+'. '+s.t+'</div><div class="seg" role="group">'+
+      '<button data-v="true">True</button><button data-v="false">False</button></div></div>';
+  });
+  html+='<div class="btn-row"><button class="btn sm" data-act="submit">Check answers</button><button class="btn sm ghost hide" data-act="retry">Try again</button></div><div class="feedback"></div>';
+  el.innerHTML=html;
+  el.querySelectorAll('.qitem').forEach(function(qit){
+    qit.querySelectorAll('.seg button').forEach(function(b){
+      b.onclick=function(){ qit.querySelectorAll('.seg button').forEach(function(x){x.classList.remove('sel','gsel');}); b.classList.add('sel','gsel'); qit.dataset.sel=b.dataset.v; };
+    });
+  });
+  el.querySelector('[data-act="submit"]').onclick=function(){
+    var earned=0;
+    spec.statements.forEach(function(s,i){
+      var qit=el.querySelector('[data-qi="'+i+'"]'); var sel=qit.dataset.sel;
+      var ans=String(s.a); var ok=sel===ans;
+      if(ok) earned++;
+      qit.querySelectorAll('.seg button').forEach(function(b){ b.disabled=true; if(b.dataset.v===ans){ b.classList.add('sel'); b.style.background=getComputedStyle(document.documentElement).getPropertyValue('--ok'); b.style.color='#fff'; } });
+      var ex=document.createElement('div'); ex.className='explain'; ex.innerHTML='<b>'+(ok?'✓ Correct — ':'✗ Answer: '+(s.a?'True. ':'False. '))+'</b>'+(s.e||''); qit.appendChild(ex);
+    });
+    setScore(spec.id, earned, spec.statements.length);
+    var fb=el.querySelector('.feedback'); fb.className='feedback show '+(earned===spec.statements.length?'good':earned>0?'partial':'bad');
+    fb.innerHTML='<span class="result-score">You scored '+earned+' / '+spec.statements.length+'.</span>';
+    el.querySelector('[data-act="submit"]').classList.add('hide'); el.querySelector('[data-act="retry"]').classList.remove('hide');
+  };
+  el.querySelector('[data-act="retry"]').onclick=function(){ var h=el.parentNode,n=el.nextSibling; el.remove(); var tmp=document.createElement('div'); TF(tmp,spec); h.insertBefore(tmp.firstChild,n); };
+  host.appendChild(el);
+  return el;
+}
+
+/* ---- Classify into buckets ---- */
+function Classify(host, spec){
+  // spec:{id,sec,title,buckets:[{k,label,cls}], items:[{t,b,e}]}
+  registerActivity(spec.id, spec.items.length); tagActivity(spec.sec, spec.id);
+  var el=document.createElement('div'); el.className='activity'; el.id='act-'+spec.id;
+  var html='<div class="q-head"><span class="badge">Classify</span> '+(spec.title||'Sort each item')+'</div>';
+  if(spec.intro) html+='<p class="sec-sub" style="margin:4px 0">'+spec.intro+'</p>';
+  var items = spec.shuffle===false?spec.items:shuffle(spec.items);
+  items.forEach(function(it,i){
+    html+='<div class="classify-item" data-i="'+i+'"><span class="label">'+it.t+'</span><span class="seg">';
+    spec.buckets.forEach(function(bk){ html+='<button data-k="'+bk.k+'" data-cls="'+bk.cls+'">'+bk.label+'</button>'; });
+    html+='</span></div>';
+  });
+  html+='<div class="btn-row"><button class="btn sm" data-act="submit">Check answers</button><button class="btn sm ghost hide" data-act="retry">Try again</button></div><div class="feedback"></div>';
+  el.innerHTML=html; el._items=items;
+  el.querySelectorAll('.classify-item').forEach(function(row){
+    row.querySelectorAll('.seg button').forEach(function(b){
+      b.onclick=function(){ row.querySelectorAll('.seg button').forEach(function(x){x.classList.remove('sel','fsel','isel','gsel');}); b.classList.add('sel', b.dataset.cls+'sel'); row.dataset.sel=b.dataset.k; };
+    });
+  });
+  el.querySelector('[data-act="submit"]').onclick=function(){
+    var earned=0;
+    el._items.forEach(function(it,i){
+      var row=el.querySelector('[data-i="'+i+'"]'); var sel=row.dataset.sel; var ok=sel===it.b;
+      if(ok) earned++; row.classList.add(ok?'right':'wrongi');
+      row.querySelectorAll('.seg button').forEach(function(b){ b.disabled=true; });
+      var ex=document.createElement('div'); ex.className='explain'; ex.style.flexBasis='100%';
+      var correctLabel=(spec.buckets.filter(function(x){return x.k===it.b;})[0]||{}).label||it.b;
+      ex.innerHTML='<b>'+(ok?'✓ ':'✗ Correct: '+correctLabel+'. ')+'</b>'+(it.e||''); row.appendChild(ex);
+    });
+    setScore(spec.id, earned, el._items.length);
+    var fb=el.querySelector('.feedback'); fb.className='feedback show '+(earned===el._items.length?'good':earned>0?'partial':'bad');
+    fb.innerHTML='<span class="result-score">You scored '+earned+' / '+el._items.length+'.</span>';
+    el.querySelector('[data-act="submit"]').classList.add('hide'); el.querySelector('[data-act="retry"]').classList.remove('hide');
+  };
+  el.querySelector('[data-act="retry"]').onclick=function(){ var h=el.parentNode,n=el.nextSibling; el.remove(); var tmp=document.createElement('div'); Classify(tmp,spec); h.insertBefore(tmp.firstChild,n); };
+  host.appendChild(el);
+  return el;
+}
+
+/* ---- Gap fill with dropdowns ---- */
+function Gap(host, spec){
+  // spec:{id,sec,title, parts:[ "text", {options:[...],correct,explain}, "text", ...]}
+  var blanks = spec.parts.filter(function(p){return typeof p==='object';});
+  registerActivity(spec.id, blanks.length); tagActivity(spec.sec, spec.id);
+  var el=document.createElement('div'); el.className='activity'; el.id='act-'+spec.id;
+  var html='<div class="q-head"><span class="badge">Gap-fill</span> '+(spec.title||'Complete the gaps')+'</div>';
+  if(spec.intro) html+='<p class="sec-sub" style="margin:4px 0">'+spec.intro+'</p>';
+  html+='<div class="card" style="line-height:2.1">';
+  var bi=0;
+  spec.parts.forEach(function(p){
+    if(typeof p==='string'){ html+=p; }
+    else{
+      var opts=shuffle(p.options.map(function(o,ix){return {o:o,ix:ix};}));
+      html+='<select class="gap" data-bi="'+bi+'"><option value="">— choose —</option>';
+      opts.forEach(function(x){ html+='<option value="'+x.ix+'">'+esc(x.o)+'</option>'; });
+      html+='</select>'; bi++;
+    }
+  });
+  html+='</div><div class="btn-row"><button class="btn sm" data-act="submit">Check</button><button class="btn sm ghost hide" data-act="retry">Try again</button></div><div class="feedback"></div>';
+  el.innerHTML=html; el._blanks=blanks;
+  el.querySelector('[data-act="submit"]').onclick=function(){
+    var earned=0;
+    el.querySelectorAll('select.gap').forEach(function(sel,i){
+      var b=el._blanks[i]; var val=sel.value; var ok=(val!=='' && +val===b.correct);
+      sel.disabled=true; sel.classList.add(ok?'correct':'wrong');
+      if(!ok){ // show the correct text
+        var c=document.createElement('span'); c.className='explain'; c.style.display='inline'; }
+      if(ok) earned++;
+    });
+    // explanations block
+    var exWrap=document.createElement('div'); exWrap.className='explain';
+    el._blanks.forEach(function(b,i){ exWrap.innerHTML+='<div><b>Gap '+(i+1)+':</b> '+esc(b.options[b.correct])+(b.explain?' — '+b.explain:'')+'</div>'; });
+    el.querySelector('.card').appendChild(exWrap);
+    setScore(spec.id, earned, el._blanks.length);
+    var fb=el.querySelector('.feedback'); fb.className='feedback show '+(earned===el._blanks.length?'good':earned>0?'partial':'bad');
+    fb.innerHTML='<span class="result-score">You scored '+earned+' / '+el._blanks.length+'.</span>';
+    el.querySelector('[data-act="submit"]').classList.add('hide'); el.querySelector('[data-act="retry"]').classList.remove('hide');
+  };
+  el.querySelector('[data-act="retry"]').onclick=function(){ var h=el.parentNode,n=el.nextSibling; el.remove(); var tmp=document.createElement('div'); Gap(tmp,spec); h.insertBefore(tmp.firstChild,n); };
+  host.appendChild(el);
+  return el;
+}
+
+/* ---- Ordering (drag & drop + buttons) ---- */
+function Order(host, spec){
+  // spec:{id,sec,title,intro,items:[correct order strings]}
+  registerActivity(spec.id, 1); tagActivity(spec.sec, spec.id);
+  var el=document.createElement('div'); el.className='activity'; el.id='act-'+spec.id;
+  var correct=spec.items.slice();
+  var start=shuffle(correct.map(function(t,i){return {t:t,i:i};}));
+  // ensure not already correct
+  if(start.every(function(x,ix){return x.i===ix;}) && start.length>1){ var a=start[0]; start[0]=start[1]; start[1]=a; }
+  var html='<div class="q-head"><span class="badge">Put in order</span> '+(spec.title||'Arrange in the correct order')+'</div>';
+  if(spec.intro) html+='<p class="sec-sub" style="margin:4px 0">'+spec.intro+'</p>';
+  html+='<ul class="order-list">';
+  start.forEach(function(x){ html+='<li draggable="true" data-i="'+x.i+'"><span class="num">•</span><span class="grip">⋮⋮</span><span class="txt">'+x.t+'</span><span class="ord-btns"><button data-d="-1">▲</button><button data-d="1">▼</button></span></li>'; });
+  html+='</ul><div class="btn-row"><button class="btn sm" data-act="submit">Check order</button><button class="btn sm ghost hide" data-act="retry">Shuffle again</button></div><div class="feedback"></div>';
+  el.innerHTML=html;
+  var list=el.querySelector('.order-list');
+  function renumber(){ list.querySelectorAll('li').forEach(function(li,i){ li.querySelector('.num').textContent=i+1; }); }
+  renumber();
+  // drag
+  var dragEl=null;
+  list.querySelectorAll('li').forEach(function(li){
+    li.addEventListener('dragstart',function(){ dragEl=li; li.classList.add('dragging'); });
+    li.addEventListener('dragend',function(){ li.classList.remove('dragging'); list.querySelectorAll('li').forEach(function(x){x.classList.remove('over');}); renumber(); });
+    li.addEventListener('dragover',function(e){ e.preventDefault(); var after=(e.clientY - li.getBoundingClientRect().top) > li.offsetHeight/2; li.classList.add('over'); if(dragEl&&dragEl!==li){ list.insertBefore(dragEl, after?li.nextSibling:li);} });
+    li.addEventListener('dragleave',function(){ li.classList.remove('over'); });
+    li.querySelectorAll('.ord-btns button').forEach(function(b){
+      b.onclick=function(){ var d=+b.dataset.d; if(d<0&&li.previousElementSibling){ list.insertBefore(li, li.previousElementSibling);} else if(d>0&&li.nextElementSibling){ list.insertBefore(li.nextElementSibling, li);} renumber(); };
+    });
+  });
+  el.querySelector('[data-act="submit"]').onclick=function(){
+    var lis=list.querySelectorAll('li'); var correctCount=0;
+    lis.forEach(function(li,i){ var ok=(+li.dataset.i===i); li.classList.add(ok?'correct':'wrong'); if(ok)correctCount++; li.setAttribute('draggable','false'); li.querySelectorAll('button').forEach(function(b){b.disabled=true;}); });
+    var perfect=correctCount===lis.length;
+    setScore(spec.id, perfect?1:0, 1);
+    var fb=el.querySelector('.feedback'); fb.className='feedback show '+(perfect?'good':'partial');
+    fb.innerHTML= perfect ? '<span class="result-score">Perfect order! ✓ (1 / 1)</span>' :
+      '<span class="result-score">'+correctCount+' of '+lis.length+' in the right place.</span> The correct order is:<br>'+correct.map(function(t,i){return (i+1)+'. '+t;}).join('<br>');
+    el.querySelector('[data-act="submit"]').classList.add('hide'); el.querySelector('[data-act="retry"]').classList.remove('hide');
+  };
+  el.querySelector('[data-act="retry"]').onclick=function(){ var h=el.parentNode,n=el.nextSibling; el.remove(); var tmp=document.createElement('div'); Order(tmp,spec); h.insertBefore(tmp.firstChild,n); };
+  host.appendChild(el);
+  return el;
+}
+
+/* ---- Matching (dropdowns) ---- */
+function Match(host, spec){
+  // spec:{id,sec,title, left:[{t}], right:[labels], answer:[indexIntoRight], explain:[...]}
+  registerActivity(spec.id, spec.left.length); tagActivity(spec.sec, spec.id);
+  var el=document.createElement('div'); el.className='activity'; el.id='act-'+spec.id;
+  var rlabels=spec.right;
+  var html='<div class="q-head"><span class="badge">Match</span> '+(spec.title||'Match each item')+'</div>';
+  if(spec.intro) html+='<p class="sec-sub" style="margin:4px 0">'+spec.intro+'</p>';
+  spec.left.forEach(function(l,i){
+    html+='<div class="match-row" data-i="'+i+'"><span class="left">'+l+'</span><span>→</span><select class="mini"><option value="">— choose —</option>';
+    rlabels.forEach(function(r,ri){ html+='<option value="'+ri+'">'+esc(r)+'</option>'; });
+    html+='</select></div>';
+  });
+  html+='<div class="btn-row"><button class="btn sm" data-act="submit">Check</button><button class="btn sm ghost hide" data-act="retry">Try again</button></div><div class="feedback"></div>';
+  el.innerHTML=html;
+  el.querySelector('[data-act="submit"]').onclick=function(){
+    var earned=0;
+    el.querySelectorAll('.match-row').forEach(function(row,i){
+      var sel=row.querySelector('select'); var ok=(sel.value!=='' && +sel.value===spec.answer[i]); sel.disabled=true;
+      sel.classList.add(ok?'correct':'wrong'); if(ok)earned++;
+      var ex=document.createElement('div'); ex.className='explain'; ex.style.flexBasis='100%';
+      ex.innerHTML='<b>'+(ok?'✓ ':'✗ Correct: '+rlabels[spec.answer[i]]+'. ')+'</b>'+((spec.explain&&spec.explain[i])||''); row.appendChild(ex);
+    });
+    setScore(spec.id, earned, spec.left.length);
+    var fb=el.querySelector('.feedback'); fb.className='feedback show '+(earned===spec.left.length?'good':earned>0?'partial':'bad');
+    fb.innerHTML='<span class="result-score">You scored '+earned+' / '+spec.left.length+'.</span>';
+    el.querySelector('[data-act="submit"]').classList.add('hide'); el.querySelector('[data-act="retry"]').classList.remove('hide');
+  };
+  el.querySelector('[data-act="retry"]').onclick=function(){ var h=el.parentNode,n=el.nextSibling; el.remove(); var tmp=document.createElement('div'); Match(tmp,spec); h.insertBefore(tmp.firstChild,n); };
+  host.appendChild(el);
+  return el;
+}
+
+/* ---- Error correction (text input) ---- */
+function Correct(host, spec){
+  // spec:{id,sec,title,intro,items:[{wrong, accept:[normalized strings], explain, hint}]}
+  registerActivity(spec.id, spec.items.length); tagActivity(spec.sec, spec.id);
+  var el=document.createElement('div'); el.className='activity'; el.id='act-'+spec.id;
+  var html='<div class="q-head"><span class="badge">Correct it</span> '+(spec.title||'Rewrite correctly')+'</div>';
+  if(spec.intro) html+='<p class="sec-sub" style="margin:4px 0">'+spec.intro+'</p>';
+  spec.items.forEach(function(it,i){
+    html+='<div class="qitem" data-i="'+i+'"><div class="qtext">'+(i+1)+'. <span style="color:var(--bad)">✗ '+it.wrong+'</span></div>'+
+      (it.hint?'<div class="explain" style="margin:2px 0 6px">💡 '+it.hint+'</div>':'')+
+      '<input class="txt" placeholder="Write the corrected version..."></div>';
+  });
+  html+='<div class="btn-row"><button class="btn sm" data-act="submit">Check</button><button class="btn sm ghost hide" data-act="retry">Try again</button></div><div class="feedback"></div>';
+  el.innerHTML=html;
+  el.querySelector('[data-act="submit"]').onclick=function(){
+    var earned=0;
+    spec.items.forEach(function(it,i){
+      var row=el.querySelector('[data-i="'+i+'"]'); var inp=row.querySelector('input'); inp.disabled=true;
+      var val=norm(inp.value); var ok=it.accept.some(function(a){return norm(a)===val;});
+      inp.classList.add(ok?'correct':'wrong'); if(ok)earned++;
+      var ex=document.createElement('div'); ex.className='explain';
+      ex.innerHTML='<b>'+(ok?'✓ Correct. ':'✗ Suggested: ')+'</b>'+(ok?'':'<span style="color:var(--ok)">'+esc(it.accept[0])+'</span> — ')+(it.explain||''); row.appendChild(ex);
+    });
+    setScore(spec.id, earned, spec.items.length);
+    var fb=el.querySelector('.feedback'); fb.className='feedback show '+(earned===spec.items.length?'good':earned>0?'partial':'bad');
+    fb.innerHTML='<span class="result-score">You scored '+earned+' / '+spec.items.length+'.</span> Small differences in wording may still be correct — compare with the suggestions.';
+    el.querySelector('[data-act="submit"]').classList.add('hide'); el.querySelector('[data-act="retry"]').classList.remove('hide');
+  };
+  el.querySelector('[data-act="retry"]').onclick=function(){ var h=el.parentNode,n=el.nextSibling; el.remove(); var tmp=document.createElement('div'); Correct(tmp,spec); h.insertBefore(tmp.firstChild,n); };
+  host.appendChild(el);
+  return el;
+}
+
+/* ---- Speak (TTS) ---- */
+function speak(text){
+  if(!('speechSynthesis' in window)){ toast('Speech not supported in this browser'); return; }
+  try{ window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=.9; window.speechSynthesis.speak(u); }catch(e){}
+}
+
+/* ---- Copy ---- */
+function copyText(text, btn){
+  function done(){ if(btn){ var s=document.createElement('span'); s.className='copied'; s.textContent='Copied!'; btn.after(s); setTimeout(function(){s.remove();},1400);} else toast('Copied!'); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){fallback();}); } else fallback();
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); }
+}
+
+/* =========================================================
+   SECTION SCAFFOLD + NAV
+   ========================================================= */
+var SECTIONS = []; // {id,label,icon,build(host)}
+function section(id,label,icon,num,title2,subtitle,build){ SECTIONS.push({id:id,label:label,icon:icon,num:num,title2:title2,subtitle:subtitle,build:build}); }
+
+function goto(id){
+  document.querySelectorAll('.lesson-section').forEach(function(s){ s.classList.toggle('hidden', s.id!==id); });
+  document.querySelectorAll('nav.sections button').forEach(function(b){ b.classList.toggle('active', b.dataset.target===id); });
+  state.visited[id]=true; save();
+  var act=document.querySelector('nav.sections button.active'); if(act&&act.scrollIntoView) act.scrollIntoView({inline:'center',block:'nearest'});
+  window.scrollTo({top:0,behavior:'smooth'});
+  updateProgress();
+  if(id==='s22' && window._renderDone) window._renderDone();
+}
+function buildAll(){
+  var app=document.getElementById('app'); var nav=document.getElementById('navWrap');
+  SECTIONS.forEach(function(sec,idx){
+    var b=document.createElement('button'); b.dataset.target=sec.id; b.innerHTML=sec.icon+' '+sec.label; b.onclick=function(){goto(sec.id);}; nav.appendChild(b);
+    var s=document.createElement('section'); s.className='lesson-section hidden'; s.id=sec.id;
+    var head=document.createElement('div');
+    head.innerHTML='<div class="sec-head"><div class="sec-num">'+(sec.num||(idx))+'</div><h2>'+sec.icon+' '+sec.title2+'</h2></div>'+(sec.subtitle?'<div class="sec-sub">'+sec.subtitle+'</div>':'');
+    s.appendChild(head);
+    var body=document.createElement('div'); s.appendChild(body);
+    try{ sec.build(body); }catch(e){ body.innerHTML='<p style="color:red">Error building section: '+e.message+'</p>'; }
+    // prev/next
+    var naxHtml='<div class="section-nav">';
+    naxHtml+= idx>0 ? '<button class="btn ghost sm" onclick="goto(\''+SECTIONS[idx-1].id+'\')">← '+SECTIONS[idx-1].label+'</button>' : '<span></span>';
+    naxHtml+= idx<SECTIONS.length-1 ? '<button class="btn sm" onclick="goto(\''+SECTIONS[idx+1].id+'\')">'+SECTIONS[idx+1].label+' →</button>' : '<span></span>';
+    naxHtml+='</div>';
+    var nx=document.createElement('div'); nx.innerHTML=naxHtml; s.appendChild(nx.firstChild);
+    app.appendChild(s);
+  });
+  goto(SECTIONS[0].id);
+  updateProgress();
+}
+
+/* helper: mount an activity-building callback into a host as a sub-block */
+function block(host, title, htmlOrFn){
+  var d=document.createElement('div');
+  if(title) d.innerHTML='<h3>'+title+'</h3>';
+  if(typeof htmlOrFn==='string') d.insertAdjacentHTML('beforeend', htmlOrFn);
+  else if(typeof htmlOrFn==='function') htmlOrFn(d);
+  host.appendChild(d); return d;
+}
+function defineSections(){
+
+/* ===== SECTION 1 — INTRODUCTION ===== */
+section('s1','Start','🚀',1,'Welcome to VSTEP Writing Task 1','Learn to write clear, well-organised formal and informal letters — and pass Writing Task 1 with confidence.', function(host){
+  block(host,'','<div class="card" style="background:linear-gradient(135deg,#eef2ff,#faf5ff)">'+
+    '<p style="font-size:1.05rem"><b>VSTEP Writing Task 1</b> asks you to write a <b>letter or email of at least 120 words</b> in about <b>20 minutes</b>. '+
+    'The prompt gives you a situation and usually <b>three points (questions)</b> that you must answer. Your letter can be <b>informal</b> (to a friend or penfriend) or <b>formal</b> (to a manager, dean, company or official).</p>'+
+    '<p style="margin-bottom:0">In this lesson you will learn how to recognise the letter type, choose the right tone, organise your ideas into clear paragraphs, and use the right openings, connectors and sign-offs. 📩</p></div>');
+
+  block(host,'🎯 Lesson objectives', function(d){
+    var objs=['Understand the main requirements of VSTEP Writing Task 1.','Distinguish between formal and informal letters.','Choose an appropriate greeting, tone, closing and sign-off.','Organise a letter into clear paragraphs.','Identify the purpose of a formal letter.','Use suitable opening sentences for six common purposes.','Address every bullet point in the task.','Use connectors to organise your ideas.','Write a complete letter of at least 120 words.','Review your writing for task completion, organisation, vocabulary, grammar, spelling and tone.'];
+    d.innerHTML='<div class="obj-grid">'+objs.map(function(o){return '<div style="padding:4px 0 4px 26px;position:relative"><span style="position:absolute;left:0;color:var(--ok);font-weight:900">✓</span>'+o+'</div>';}).join('')+'</div>';
+  });
+
+  block(host,'📌 Core exam facts', function(d){
+    d.innerHTML='<p class="sec-sub">Read these key facts, then test yourself below.</p>'+
+    '<div class="grid3">'+
+    '<div class="card center"><div style="font-size:1.8rem">✍️</div><b>≥ 120 words</b><div class="sec-sub">Write at least 120 words.</div></div>'+
+    '<div class="card center"><div style="font-size:1.8rem">⏱️</div><b>~ 20 minutes</b><div class="sec-sub">Recommended writing time.</div></div>'+
+    '<div class="card center"><div style="font-size:1.8rem">✅</div><b>Every point</b><div class="sec-sub">Answer all bullet points.</div></div>'+
+    '</div>'+
+    '<div class="callout note">A typical task has <b>three</b> main points, but always follow the <b>exact number</b> given. A practical structure is <b>one main point per body paragraph</b>. The letter may be formal or informal — using the <b>wrong tone can lower your score</b>.</div>';
+  });
+  TF(host,{id:'exam-facts',sec:'s1',title:'Exam Facts — True or False?',statements:[
+    {t:'You must write at least 120 words in Writing Task 1.',a:true,e:'120 words is the minimum. Aim for 120–150.'},
+    {t:'You have about 20 minutes for Task 1.',a:true,e:'Roughly 20 minutes is recommended, leaving time to check your work.'},
+    {t:'You only need to answer two of the three bullet points.',a:false,e:'You must answer <b>every</b> point in the prompt — examiners check for this.'},
+    {t:'Every task always has exactly three points.',a:false,e:'Three is typical, but always follow the exact number the prompt gives.'},
+    {t:'A letter can be either formal or informal depending on the reader.',a:true,e:'Check who the reader is before you choose your tone.'},
+    {t:'Using the wrong tone can reduce your score even if your grammar is good.',a:true,e:'Mixing formal and informal styles costs marks.'},
+    {t:'A good strategy is to put one main point in each body paragraph.',a:true,e:'One point = one paragraph keeps your letter clear and easy to mark.'}
+  ]});
+
+  block(host,'🧭 Quick diagnostic', function(d){
+    d.innerHTML='<div class="card"><p><b>Which part of letter writing is most difficult for you?</b> Pick one and get a personalised study tip.</p><div class="opts" id="diagOpts"></div><div class="feedback" id="diagTip" style="margin-top:14px"></div></div>';
+    var tips=[
+      ['Recognising the letter type','Always find the reader first. Friend / penfriend / family → informal. Manager / dean / company / official / customer → formal. Focus on Sections 2 & 3.'],
+      ['Organising ideas','Plan before you write. Use one paragraph per bullet point and connectors to move between them. Use the Planner (Section 11).'],
+      ['Choosing suitable vocabulary','Build a bank of set phrases for openings, connectors and closings. Study the Language Bank (Section 7) and flashcards (Section 8).'],
+      ['Using formal language','Avoid contractions and use polite structures like "Could you please…". See Sections 6 & 10.'],
+      ['Reaching 120 words','Add a supporting detail or example to each point. The Timed Writing tool (Section 12) counts words live.'],
+      ['Checking grammar and spelling','Leave 2–3 minutes to re-read. Use the Automated Checks (Section 13) and Error-Correction Workshop (Section 16).']
+    ];
+    var op=d.querySelector('#diagOpts'), tipBox=d.querySelector('#diagTip');
+    tips.forEach(function(t,i){
+      var lab=document.createElement('label'); lab.className='opt';
+      lab.innerHTML='<input type="radio" name="diag" value="'+i+'"><span>'+t[0]+'</span>';
+      lab.querySelector('input').onchange=function(){ state.diag=i; save(); tipBox.className='feedback show good'; tipBox.innerHTML='💡 <b>Study tip:</b> '+t[1]; };
+      op.appendChild(lab);
+    });
+    if(state.diag!=null){ var inp=op.querySelector('input[value="'+state.diag+'"]'); if(inp){inp.checked=true; tipBox.className='feedback show good'; tipBox.innerHTML='💡 <b>Study tip:</b> '+tips[state.diag][1];} }
+  });
+
+  block(host,'', '<div class="center" style="margin-top:20px"><button class="btn" onclick="goto(\'s2\')" style="font-size:1.1rem;padding:14px 30px">Start Lesson →</button></div>');
+});
+
+/* ===== SECTION 2 — WARM-UP: FORMAL OR INFORMAL? ===== */
+section('s2','Warm-up','🔥',2,'Warm-up: Formal or Informal?','Decide who needs a formal letter and who needs an informal one — then sort common expressions.', function(host){
+  block(host,'', '<div class="callout tip">💡 <b>Rule of thumb:</b> people you know personally (friends, family) → <b>informal</b>. People in a professional or official role (managers, deans, officials, customers you serve) → <b>formal</b>.</div>');
+  block(host,'1️⃣ Who gets which letter?', '');
+  Classify(host,{id:'warm-readers',sec:'s2',title:'Classify each reader as Formal or Informal',
+    buckets:[{k:'f',label:'Formal',cls:'f'},{k:'i',label:'Informal',cls:'i'}],
+    items:[
+      {t:'A close friend',b:'i',e:'A friend is someone you know personally → friendly, informal tone.'},
+      {t:'A penfriend',b:'i',e:'A penfriend is a personal contact → informal.'},
+      {t:'A family member',b:'i',e:'Family → warm and informal.'},
+      {t:'A company manager',b:'f',e:'A manager is a professional relationship → formal.'},
+      {t:'A university dean',b:'f',e:'A dean holds an official position → formal.'},
+      {t:'A customer',b:'f',e:'When writing to a customer you represent a business → polite and formal.'},
+      {t:'A government official',b:'f',e:'Officials always require formal, professional language.'},
+      {t:'A classmate',b:'i',e:'A classmate you know personally → informal.'},
+      {t:'A hotel manager',b:'f',e:'A manager you do not know personally → formal.'},
+      {t:'A relative',b:'i',e:'A relative is family → informal.'}
+    ]});
+  block(host,'2️⃣ Formal or informal language?', '<p class="sec-sub">Sort these greetings, expressions, closings and sign-offs.</p>');
+  Classify(host,{id:'warm-expr',sec:'s2',title:'Classify each expression',
+    buckets:[{k:'f',label:'Formal',cls:'f'},{k:'i',label:'Informal',cls:'i'}],
+    items:[
+      {t:'Dear Jack,',b:'i',e:'"Dear + first name" is an informal greeting.'},
+      {t:'Dear Sir or Madam,',b:'f',e:'Used when you do not know the reader\'s name → formal.'},
+      {t:'I’m writing to tell you about…',b:'i',e:'The contraction "I’m" and the casual tone are informal.'},
+      {t:'I am writing to request…',b:'f',e:'Full form "I am" + "request" → formal.'},
+      {t:'Take care!',b:'i',e:'A warm, casual closing → informal.'},
+      {t:'Thank you for your consideration.',b:'f',e:'A polite professional closing → formal.'},
+      {t:'Best wishes,',b:'i',e:'A friendly sign-off → informal (though fairly neutral).'},
+      {t:'Yours faithfully,',b:'f',e:'A traditional formal sign-off, used after "Dear Sir or Madam,".'},
+      {t:'Hey, how’s it going?',b:'i',e:'Very casual → informal only.'},
+      {t:'I would appreciate it if you could…',b:'f',e:'A polite, indirect request → formal.'}
+    ]});
+});
+/* ===== SECTION 3 — RECOGNISING THE LETTER TYPE ===== */
+section('s3','Letter type','🔍',3,'Recognising the Letter Type','Compare formal and informal letters point by point — then fix letters that mix the two styles.', function(host){
+  block(host,'📊 Formal vs Informal — side by side', function(d){
+    var rows=[
+      ['Reader','A friend, penfriend or family member','A manager, dean, company, customer or official'],
+      ['Purpose','Share news, answer a friend\'s questions','Request, complain, apply, apologise, inform, thank'],
+      ['Tone','Friendly and personal','Polite and professional'],
+      ['Contractions','Acceptable (I’m, it’s, don’t)','Generally avoid (I am, it is, do not)'],
+      ['Greeting','Dear + first name, (Dear Jack,)','Dear Sir or Madam, / Dear Mr Brown,'],
+      ['Opening','It’s always nice to hear from you…','I hope this letter finds you well…'],
+      ['Body language','Chatty, personal details, questions','Clear points, polite structures, connectors'],
+      ['Closing','Looking forward to hearing from you soon!','Thank you for your consideration.'],
+      ['Sign-off','Best wishes, / Warm regards, / Take care,','Best regards, / Sincerely, / Yours faithfully,']
+    ];
+    d.innerHTML='<div class="tbl-scroll"><table class="cmp"><thead><tr><th>Point</th><th>💬 Informal</th><th>👔 Formal</th></tr></thead><tbody>'+
+      rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}).join('')+'</tbody></table></div>'+
+      '<div class="callout">⚠ <b>Watch out:</b> always check the prompt for who the reader is. Mixing formal and informal styles costs marks even if your grammar is good.';
+  });
+  block(host,'🧩 Quick check', '');
+  MCQ(host,{id:'type-check',sec:'s3',title:'Choose the best answer',questions:[
+    {q:'You are writing to a <b>university dean</b>. Which greeting is best?',options:['Hi Dean!','Dear Sir or Madam,','Hey there,','Dear buddy,'],correct:1,explain:'A dean requires a formal greeting; use "Dear Sir or Madam," or "Dear + title + surname,".'},
+    {q:'Which sign-off is <b>informal</b>?',options:['Yours faithfully,','Sincerely,','Take care,','Best regards,'],correct:2,explain:'"Take care," is warm and personal — used with friends and family.'},
+    {q:'In a <b>formal</b> letter you should usually…',options:['use lots of contractions','avoid contractions','use slang','start with "Hey,"'],correct:1,explain:'Formal writing avoids contractions: write "I am", not "I\'m".'},
+    {q:'Your <b>penfriend</b> asks about your holidays. The letter should be…',options:['formal','informal'],correct:1,explain:'A penfriend is a personal contact, so the tone is friendly and informal.'}
+  ]});
+  block(host,'🕵️ Spot the Problem', function(d){
+    d.innerHTML='<p class="sec-sub">These lines mix the wrong style for their reader. Rewrite each one in the correct tone.</p>';
+  });
+  Correct(host,{id:'spot-problem',sec:'s3',title:'Fix the tone',intro:'',items:[
+    {wrong:'Hey Mr Brown! What’s up? I wanna ask about the job.',hint:'This is a formal job letter — remove slang and contractions.',accept:['Dear Mr Brown, I am writing to ask about the job.','Dear Mr Brown, I am writing to enquire about the job.','Dear Mr Brown, I would like to ask about the job.'],explain:'Use a formal greeting, full forms, and polite language for a manager.'},
+    {wrong:'Yours faithfully, — at the end of a letter to your best friend.',hint:'Friends get a warm sign-off.',accept:['Best wishes,','Take care,','Warm regards,'],explain:'"Yours faithfully," is too formal for a friend. Use "Best wishes," or "Take care,".'},
+    {wrong:'I’m writing to complain about the terrible service — to a company manager.',hint:'Keep the message but make it formal.',accept:['I am writing to complain about the poor service.','I am writing to report the problems regarding the service.','I would like to bring to your attention the problems with the service.'],explain:'Avoid the contraction and the emotional word; keep it polite and professional.'},
+    {wrong:'Dear Sir or Madam, Hiya! Long time no see!',hint:'A formal greeting should be followed by a formal opening.',accept:['Dear Sir or Madam, I hope this letter finds you well.','Dear Sir or Madam, I am writing to…'],explain:'"Hiya! Long time no see!" is far too casual after a formal greeting.'}
+  ]});
+});
+
+/* ===== SECTION 4 — INFORMAL LETTER STRUCTURE ===== */
+section('s4','Informal','💌',4,'Informal Letter Structure','The 7 parts of a friendly letter, useful phrases, and practice ordering, gap-filling and editing.', function(host){
+  block(host,'🏗️ The 7 parts of an informal letter', function(d){
+    var parts=['Greeting','Friendly opening','Body paragraph 1 — answer the first point','Body paragraph 2 — answer the second point','Body paragraph 3 — answer the final point','Friendly closing','Sign-off'];
+    d.innerHTML='<ol style="line-height:1.9">'+parts.map(function(p){return '<li>'+p+'</li>';}).join('')+'</ol>';
+  });
+  block(host,'🗣️ Useful informal expressions', function(d){
+    var ex={'Greeting':['Dear [first name],'],'Opening':['I hope this letter finds you in good health and high spirits.','It’s always nice to hear from you.','I’m writing to tell you about…'],'Moving between points':['To answer your first question,…','As for…','Speaking of…'],'Closing':['Looking forward to hearing from you soon.','Take care and keep me updated!'],'Sign-off':['Best wishes,','Warm regards,']};
+    var h='';for(var k in ex){ h+='<div class="card" style="margin:8px 0"><b>'+k+'</b><ul class="clean">'+ex[k].map(function(e){return '<li>'+e+'</li>';}).join('')+'</ul></div>'; }
+    d.innerHTML=h;
+  });
+  block(host,'🔀 Arrange the informal letter', '');
+  Order(host,{id:'informal-order',sec:'s4',intro:'Drag (or use ▲▼) to put this friendly letter in the correct order.',items:[
+    'Dear Mai,','I hope this letter finds you well — it’s always lovely to hear from you!','To answer your first question, yes, I have finally moved into my new flat.','As for my new neighbours, they are really friendly and we often share meals.','Speaking of visits, you are welcome to come and stay any time this summer.','Looking forward to hearing from you soon. Take care and keep me updated!','Best wishes,'
+  ]});
+  block(host,'✍️ Gap-fill: informal phrases', '');
+  Gap(host,{id:'informal-gap',sec:'s4',intro:'Choose the best informal expression for each gap.',parts:[
+    'Dear Lan,\n', {options:['I hope this letter finds you in good health and high spirits.','I am writing to request your assistance.','To whom it may concern.'],correct:0,explain:'A warm personal opening suits a friend.'},
+    ' ', {options:['It’s always nice to hear from you.','I look forward to your prompt reply.','Please find attached the documents.'],correct:0,explain:'Friendly and casual.'},
+    '\n', {options:['To answer your first question,','I am writing to report','Yours faithfully,'],correct:0,explain:'Introduces the answer to the first point in a friendly way.'},
+    ' I love my new school. ', {options:['As for','In accordance with','Pursuant to'],correct:0,explain:'"As for" naturally moves to the next topic.'},
+    ' the teachers, they are very kind.\n', {options:['Take care and keep me updated!','I remain, yours faithfully,','Thank you for your consideration.'],correct:0,explain:'A warm closing for a friend.'},
+    '\n', {options:['Best wishes,','Yours faithfully,','Respectfully submitted,'],correct:0,explain:'A friendly sign-off.'}
+  ]});
+  block(host,'🩹 Editing: too formal for a friend', '');
+  Correct(host,{id:'informal-edit',sec:'s4',title:'Make it friendlier',intro:'This letter to a close friend is far too formal. Rewrite each line in a warm, informal style.',items:[
+    {wrong:'Dear Mr Nguyen,',hint:'Use your friend’s first name.',accept:['Dear Nam,','Dear [first name],'],explain:'Friends get "Dear + first name,".'},
+    {wrong:'I am writing to inform you of my recent activities.',hint:'Sound relaxed and personal.',accept:['I’m writing to tell you about what I’ve been up to.','I’m writing to tell you about my news.'],explain:'Use contractions and casual wording with friends.'},
+    {wrong:'I would be grateful if you could respond at your earliest convenience.',hint:'Make it warm.',accept:['Looking forward to hearing from you soon!','Write back soon!','Can’t wait to hear from you!'],explain:'A friendly closing replaces the formal request.'},
+    {wrong:'Yours faithfully,',hint:'Warm sign-off.',accept:['Best wishes,','Take care,','Warm regards,'],explain:'Use a friendly sign-off for a friend.'}
+  ]});
+});
+/* ===== SECTION 5 — INFORMAL SAMPLE TASK ===== */
+section('s5','Sample','📝',5,'Informal Sample Task','Plan first, then study a full B1 model answer with colour-coded structure.', function(host){
+  block(host,'', '<div class="callout note"><b>Task:</b> Your penfriend wants to know how people in Vietnam celebrate holidays. Write a letter answering these questions:<ul class="clean" style="margin:8px 0"><li>Do people celebrate Christmas in Vietnam?</li><li>What holidays are celebrated in Vietnam?</li><li>What is your favourite holiday, and how do you celebrate it?</li></ul>Write at least 120 words.</div>');
+  block(host,'🧠 Before you read the model — plan it', '');
+  MCQ(host,{id:'s5-pre',sec:'s5',title:'Analyse the task',questions:[
+    {q:'Who is the reader?',options:['A company manager','My penfriend','A university dean','A government official'],correct:1,explain:'A penfriend is a personal contact.'},
+    {q:'What tone should I use?',options:['Formal and professional','Friendly and informal'],correct:1,explain:'Write to a penfriend in a warm, informal tone.'},
+    {q:'How many content points must I answer?',options:['One','Two','Three','Four'],correct:2,explain:'There are three questions — answer all three.'},
+    {q:'Which sign-off fits best?',options:['Yours faithfully,','Best wishes,','Respectfully,'],correct:1,explain:'A friendly sign-off suits a penfriend.'}
+  ]});
+  block(host,'💭 Brainstorm your ideas', function(d){
+    var fields=[['b1','Point 1 — Christmas in Vietnam (ideas)'],['b2','Point 2 — Holidays in Vietnam (ideas)'],['b3','Point 3 — My favourite holiday (ideas)'],['bg','My greeting + opening line']];
+    d.innerHTML='<div class="card">'+fields.map(function(f){return '<div class="field"><label>'+f[1]+'</label><textarea rows="2" data-k="s5_'+f[0]+'" placeholder="Jot your ideas..."></textarea></div>';}).join('')+
+      '<div class="btn-row"><span class="sec-sub">Your notes save automatically.</span></div></div>';
+    d.querySelectorAll('textarea').forEach(function(t){ var k=t.dataset.k; if(state.plan[k])t.value=state.plan[k]; t.oninput=function(){ state.plan[k]=t.value; save(); }; });
+  });
+  block(host,'✅ Compare with the model plan', function(d){
+    d.innerHTML='<div class="card"><button class="btn sm" data-a="p">Show model plan</button><div class="feedback" data-a="pb"></div></div>';
+    d.querySelector('[data-a="p"]').onclick=function(){ var b=d.querySelector('[data-a="pb"]'); b.className='feedback show good'; b.innerHTML='<b>Reader:</b> penfriend (informal). <b>Greeting:</b> Dear Jack,<br><b>Point 1:</b> Yes — but not a public holiday; decorations in big cities.<br><b>Point 2:</b> Tet (Lunar New Year) is the most important; also Mid-Autumn Festival.<br><b>Point 3:</b> Favourite = Tet; family, food (sticky rice cakes), flowers.'; };
+  });
+  block(host,'🌟 Model answer', '');
+  ModelAnswer(host,{id:'s5-model',segments:[
+    {c:'greet',t:'Dear Jack,'},{t:'\n\n'},
+    {c:'open',fn:'Opening — friendly greeting and purpose',t:'I hope this letter finds you in good health and spirits. It’s always nice to hear from you, and I’m excited to respond to your latest letter!'},{t:'\n\n'},
+    {c:'con',t:'To answer your first question,'},{c:'p1',t:' yes, we do celebrate Christmas in Vietnam. However, it’s not a public holiday, so most people go to work or school as usual. Despite that, in big cities you’ll find Christmas trees and decorations everywhere, and many people enjoy going out for celebrations.'},{t:'\n\n'},
+    {c:'con',t:'As for'},{c:'p2',t:' the holidays in my country, we have a variety of them. The most important one is Tet, the Lunar New Year. It’s a time when families come together, cook traditional food and offer prayers to our ancestors. We also celebrate the Mid-Autumn Festival, where children enjoy parades and mooncakes.'},{t:'\n\n'},
+    {c:'con',t:'Speaking of holidays,'},{c:'p3',t:' my favourite is Tet because it’s all about family and fresh beginnings. We prepare delicious food like sticky rice cakes and decorate our homes with flowers, which makes it a very special time of year for me.'},{t:'\n\n'},
+    {c:'close',t:'Looking forward to hearing from you soon. Take care and keep me updated!'},{t:'\n\n'},
+    {c:'sign',t:'Best regards,'}
+  ]});
+});
+/* ===== SECTION 6 — FORMAL LETTER STRUCTURE ===== */
+section('s6','Formal','👔',6,'Formal Letter Structure','The 7 parts of a professional letter, key phrases, and practice with order, connectors, tone and contractions.', function(host){
+  block(host,'🏗️ The 7 parts of a formal letter', function(d){
+    var parts=['Formal greeting','Context and purpose','Body paragraph 1','Body paragraph 2','Body paragraph 3','Polite closing','Formal sign-off'];
+    d.innerHTML='<ol style="line-height:1.9">'+parts.map(function(p){return '<li>'+p+'</li>';}).join('')+'</ol>';
+  });
+  block(host,'🗣️ Key formal expressions', function(d){
+    var groups={'Greetings':['Dear Sir or Madam,','Dear Mr Brown,','Dear Ms Lan,'],
+      'Openings':['I hope this letter finds you well.','I am writing to…','The purpose of this letter is to…'],
+      'Organising ideas':['To begin with,…','Regarding…','Besides that,…','Furthermore,…','In addition,…','Last but not least,…'],
+      'Closings':['Thank you for taking the time to read this email.','Thank you for your consideration.','I look forward to hearing from you.','Should you have any questions, please do not hesitate to contact me.'],
+      'Sign-offs':['Best regards,','Sincerely,','Yours faithfully,']};
+    var h=''; for(var k in groups){ h+='<div class="card" style="margin:8px 0"><b>'+k+'</b><ul class="clean">'+groups[k].map(function(e){return '<li>'+e+'</li>';}).join('')+'</ul></div>'; }
+    d.innerHTML=h;
+  });
+  block(host,'🔀 Sequencing: order the formal letter', '');
+  Order(host,{id:'formal-order',sec:'s6',intro:'Arrange this complaint letter in the correct order.',items:[
+    'Dear Sir or Madam,','I hope this letter finds you well. I am writing to report the problems regarding the parking service.','To begin with, the machines often fail to accept payment, which delays many drivers.','Besides that, there are too few spaces, so customers frequently arrive late.','Last but not least, I would suggest adding more machines and clearer signs.','Thank you for taking the time to read this letter. Should you have any questions, please do not hesitate to contact me.','Yours faithfully,'
+  ]});
+  block(host,'🔗 Connector selection', '');
+  Gap(host,{id:'formal-conn',sec:'s6',intro:'Choose the best connector for each gap in this formal letter.',parts:[
+    'Dear Ms Lan,\nI am writing to request permission to attend a training course. ',
+    {options:['To begin with,','Take care,','Speaking of,'],correct:0,explain:'"To begin with," introduces your first point formally.'},
+    ' the course covers modern advertising skills. ',
+    {options:['Furthermore,','By the way,','Anyway,'],correct:0,explain:'"Furthermore," adds a further point in formal writing.'},
+    ' it will help our company attract more clients. ',
+    {options:['Last but not least,','Catch you later,','On top of that lol,'],correct:0,explain:'"Last but not least," introduces the final point politely.'},
+    ' I will make sure my work is covered while I am away.'
+  ]});
+  block(host,'🩹 Formal-tone editing', '');
+  Correct(host,{id:'formal-edit',sec:'s6',title:'Rewrite in a formal tone',intro:'Make each casual line suitable for a formal letter.',items:[
+    {wrong:'Hi! I wanna know about the course.',hint:'Formal greeting + polite request.',accept:['Dear Sir or Madam, I would like to know about the course.','Dear Sir or Madam, I am writing to inquire about the course.'],explain:'Remove slang; use a polite structure.'},
+    {wrong:'Get back to me ASAP.',hint:'Polite closing.',accept:['I look forward to hearing from you.','I look forward to your reply.'],explain:'Use a professional closing.'},
+    {wrong:'Thanks a million, bye!',hint:'Formal thanks + sign-off.',accept:['Thank you for your consideration. Best regards,','Thank you for your time. Sincerely,'],explain:'Use formal thanks and a formal sign-off.'}
+  ]});
+  block(host,'🚫 Contraction correction', function(d){ d.innerHTML='<p class="sec-sub">Formal letters avoid contractions. Rewrite each in full form.</p>'; });
+  Correct(host,{id:'formal-contr',sec:'s6',title:'Expand the contractions',items:[
+    {wrong:'I’m writing to apply for the job.',accept:['I am writing to apply for the job.'],explain:'I’m → I am.'},
+    {wrong:'We don’t offer refunds.',accept:['We do not offer refunds.'],explain:'don’t → do not.'},
+    {wrong:'It’s a great opportunity.',accept:['It is a great opportunity.'],explain:'It’s → It is.'},
+    {wrong:'I’ll send the report tomorrow.',accept:['I will send the report tomorrow.'],explain:'I’ll → I will.'},
+    {wrong:'You’re welcome to visit our office.',accept:['You are welcome to visit our office.'],explain:'You’re → You are.'}
+  ]});
+});
+/* ===== SECTION 7 — SIX COMMON FORMAL-LETTER PURPOSES ===== */
+section('s7','6 Purposes','🎯',7,'Six Common Formal-Letter Purposes','Every formal letter has one clear purpose. Memorise the opening line for each.', function(host){
+  block(host,'📖 The six purposes & their openings', function(d){
+    var data=[
+      ['1. Expressing gratitude','I am writing to express my sincere gratitude for… / I would like to take this opportunity to thank you for…'],
+      ['2. Making a complaint / reporting a problem','I am writing to report the problems regarding… / I would like to bring to your attention the issues related to… / I am writing to complain about…'],
+      ['3. Requesting / inquiring about information','I am writing to inquire about… / I would like to request further information regarding… / I am writing to ask for clarification about…'],
+      ['4. Responding to a request for information','I am writing to answer your questions regarding… / I would like to respond to your concerns about… / I am writing to provide you with information regarding…'],
+      ['5. Apologising','I am writing to apologise for… / I would like to express my sincere apology for… / Please accept my sincere apologies for…'],
+      ['6. Applying for a job','I am writing to apply for the position of… / I would like to express my interest in the position of… / I am writing regarding the advertised position of…']
+    ];
+    d.innerHTML='<div class="tbl-scroll"><table class="cmp"><thead><tr><th>Purpose</th><th>Useful openings</th></tr></thead><tbody>'+
+      data.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+  });
+  block(host,'🔗 Match the situation to its purpose', '');
+  Match(host,{id:'purpose-sit',sec:'s7',title:'Match each situation with its purpose',
+    left:['A client received the wrong files from you.','You want details about a training course.','The bus service in your area is very poor.','A dean asks for your opinion after a course.','A company is hiring lifeguard assistants.','A customer asks about beds and discounts.'],
+    right:['Apologising','Requesting / inquiring','Complaining','Expressing gratitude / feedback','Applying for a job','Responding to a request'],
+    answer:[0,1,2,3,4,5],
+    explain:['Sending wrong files → you apologise.','Asking about a course → inquiry/request.','Poor service → complaint.','Giving your opinion + thanks → gratitude/feedback.','Hiring → job application.','Answering a customer\'s questions → responding with information.']});
+  block(host,'🔗 Match the purpose to a suitable opening', '');
+  Match(host,{id:'purpose-open',sec:'s7',title:'Match purpose → opening',
+    left:['Expressing gratitude','Making a complaint','Inquiring about information','Apologising','Applying for a job','Responding to information'],
+    right:['I am writing to apply for the position of…','I am writing to express my sincere gratitude for…','I am writing to report the problems regarding…','I am writing to inquire about…','Please accept my sincere apologies for…','I am writing to provide you with information regarding…'],
+    answer:[1,2,3,4,0,5],
+    explain:['Gratitude → "express my sincere gratitude".','Complaint → "report the problems regarding".','Inquiry → "inquire about".','Apology → "Please accept my sincere apologies".','Job → "apply for the position of".','Responding → "provide you with information regarding".']});
+  block(host,'✅ Choose the best opening', '');
+  MCQ(host,{id:'purpose-best',sec:'s7',title:'Which opening fits the prompt?',questions:[
+    {q:'Prompt: <i>Write to thank the department for a course.</i>',options:['I am writing to complain about the course.','I am writing to express my sincere gratitude for the course.','I am writing to apply for the course.'],correct:1,explain:'The purpose is to thank → express gratitude.'},
+    {q:'Prompt: <i>Write to your manager asking to attend a course.</i>',options:['I would like to request permission to attend a suitable training course.','Please accept my apologies for the course.','I am writing to complain about the course.'],correct:0,explain:'A request → "request permission".'},
+    {q:'Prompt: <i>Write to a client after sending the wrong reports.</i>',options:['I am writing to apply for a new position.','I am writing to apologise for sending the wrong reports.','I am writing to inquire about the reports.'],correct:1,explain:'A mistake → apologise.'}
+  ]});
+  block(host,'🩹 Rewrite weak / too-informal openings', '');
+  Correct(host,{id:'purpose-rewrite',sec:'s7',title:'Improve these openings',intro:'Rewrite each as a clear, formal opening.',items:[
+    {wrong:'Hey, I really wanna thank you for everything!',hint:'Formal gratitude.',accept:['I am writing to express my sincere gratitude for your support.','I would like to take this opportunity to thank you for your support.'],explain:'State the purpose formally.'},
+    {wrong:'So yeah, the bus is a mess and I’m mad.',hint:'Formal complaint.',accept:['I am writing to report the problems regarding the bus service.','I would like to bring to your attention the issues related to the bus service.'],explain:'Be polite and specific.'},
+    {wrong:'Gimme more info about the job please.',hint:'Formal inquiry.',accept:['I am writing to inquire about the position.','I would like to request further information regarding the position.'],explain:'Use a professional request.'}
+  ]});
+  block(host,'🚨 Spot the too-informal opening', '');
+  MCQ(host,{id:'purpose-informal',sec:'s7',title:'Which opening is too informal for a formal letter?',questions:[
+    {q:'Choose the opening that is TOO informal:',options:['I am writing to inquire about the course.','Hiya! Just wanted to ask about the course.','I would like to request further information regarding the course.'],correct:1,explain:'"Hiya! Just wanted to…" is casual — unsuitable for a formal letter.'},
+    {q:'Choose the opening that is TOO informal:',options:['Please accept my sincere apologies for the delay.','My bad about the delay, sorry!','I am writing to apologise for the delay.'],correct:1,explain:'"My bad" is slang — avoid it in formal writing.'}
+  ]});
+});
+/* ===== SECTION 8 — SIX FORMAL LETTER TYPES ===== */
+section('s8','6 Types','🗂️',8,'Six Formal Letter Types','A full worked lesson for each common task type — purpose, tone, plan, openings, vocabulary, order and a B1 model answer.', function(host){
+  block(host,'', '<div class="callout tip">💡 Work through each card in order. Try the model plan yourself before revealing the model answer.</div>');
+  var TYPES=[
+    { key:'t1', short:'thank-you / feedback', reader:'a university dean', title:'Type 1 — Feedback &amp; Thank-you Letter',
+      context:'A student has completed a training course. The dean has written asking for the student\'s opinion. Write to thank the department and give feedback.',
+      bullets:['Express your thanks','Explain what you liked','Explain what you did not like','Suggest a change or a future course'],
+      purposeOpts:['complain about the course','thank the department and give feedback','apply for a teaching job','apologise for missing the course'],purposeCorrect:1,purposeExplain:'You are thanking and giving your opinion → gratitude + feedback.',
+      openOpts:['I am writing to express my sincere gratitude for the course and to share my feedback.','Hey, thanks a lot for the course!','I am writing to complain about the course.'],openCorrect:0,openExplain:'A formal opening that states both gratitude and feedback.',
+      vocab:['express my gratitude','provide feedback','a well-organised course','knowledgeable trainers','suggest an improvement'],
+      connectors:['To begin with,','However,','In addition,','Regarding improvements,'],
+      orderItems:['Dear Sir or Madam,','I hope this letter finds you well. In your previous email, you asked for my opinion on the training course I recently completed. I am writing to express my sincere gratitude and to share my feedback.','To begin with, I truly enjoyed the course. The trainers were knowledgeable and the practical activities helped me apply new skills immediately.','However, there were a few things I did not like. The course was quite short, so some important topics felt rushed.','Regarding improvements, I would suggest extending the course and offering an advanced follow-up course in the future.','Thank you for taking the time to read my feedback. Should you have any questions, please do not hesitate to contact me.','Best regards,'],
+      model:[{c:'greet',t:'Dear Sir or Madam,'},{t:'\n\n'},{c:'open',fn:'Opening — context, gratitude and purpose',t:'I hope this letter finds you well. In your previous email, you asked for my opinion on the training course I recently completed. I am writing to express my sincere gratitude and to share my feedback.'},{t:'\n\n'},{c:'con',t:'To begin with,'},{c:'p1',t:' I truly enjoyed the course. The trainers were knowledgeable and friendly, and the practical activities helped me apply new skills immediately. I especially valued the small group sessions, which gave everyone a chance to ask questions.'},{t:'\n\n'},{c:'con',t:'However,'},{c:'p2',t:' there were a few things I did not like. The course was quite short, so some important topics felt rushed. In addition, the room was often too crowded, which made it hard to concentrate.'},{t:'\n\n'},{c:'con',t:'Regarding improvements,'},{c:'p3',t:' I would suggest extending the course by a few days and offering an advanced follow-up course in the future. This would let students practise more and build on what they have learned.'},{t:'\n\n'},{c:'close',t:'Thank you for taking the time to read my feedback. Should you have any questions, please do not hesitate to contact me.'},{t:'\n\n'},{c:'sign',t:'Best regards,'}],
+      quiz:[{q:'Which connector introduces the negative point in this letter?',options:['To begin with,','However,','Best regards,'],correct:1,explain:'"However," signals a contrast — moving to what you did not like.'},{q:'A good final suggestion could be…',options:['offering a follow-up course','cancelling all courses','giving no feedback'],correct:0,explain:'Suggesting a future/advanced course is a positive, useful idea.'}] },
+
+    { key:'t2', short:'request', reader:'your manager', title:'Type 2 — Request Letter',
+      context:'You are a Marketing Executive. Your company wants to improve short-video advertising skills. Write to your manager requesting permission to attend a suitable training course.',
+      bullets:['The course (name, organiser, duration, format, topics)','Why the course is useful for your job','How you will manage your work during the course'],
+      purposeOpts:['apologise to your manager','request permission to attend a course','complain about your workload','thank your manager'],purposeCorrect:1,purposeExplain:'You are asking permission → a request letter.',
+      openOpts:['I am writing to request permission to attend a suitable training course.','Can I go to a course? Thanks!','I am writing to apologise for my work.'],openCorrect:0,openExplain:'A clear, formal request opening.',
+      vocab:['request permission','attend a training course','improve my skills','relevant to my job','manage my workload'],
+      connectors:['To begin with,','Furthermore,','Last but not least,'],
+      orderItems:['Dear Ms Lan,','I hope this letter finds you well. As our company wants to improve its short-video advertising skills, I am writing to request permission to attend a suitable training course.','To begin with, the course is called "Short-Video Marketing Pro", organised by the Digital Skills Academy. It lasts two weeks and is held online in the evenings.','Furthermore, this course is very useful for our goals, as it would help me create more engaging advertisements for our clients.','Last but not least, I will make sure my work does not suffer by completing my daily tasks before each session.','Thank you for considering my request. I look forward to hearing from you.','Sincerely,'],
+      model:[{c:'greet',t:'Dear Ms Lan,'},{t:'\n\n'},{c:'open',fn:'Opening — context and request',t:'I hope this letter finds you well. As our company wants to improve its short-video advertising skills to attract more e-commerce clients, I am writing to request permission to attend a suitable training course.'},{t:'\n\n'},{c:'con',t:'To begin with,'},{c:'p1',t:' the course is called “Short-Video Marketing Pro”, organised by the Digital Skills Academy. It lasts two weeks and is held online in the evenings, so it covers scriptwriting, filming and editing for social media.'},{t:'\n\n'},{c:'con',t:'Furthermore,'},{c:'p2',t:' this course is very useful for our goals. It would help me create more engaging advertisements and keep our agency competitive in a fast-changing market.'},{t:'\n\n'},{c:'con',t:'Last but not least,'},{c:'p3',t:' I will make sure my work does not suffer. I will complete my daily tasks before each session and ask a colleague to cover any urgent matters while I am studying.'},{t:'\n\n'},{c:'close',t:'Thank you for considering my request. I look forward to hearing from you.'},{t:'\n\n'},{c:'sign',t:'Sincerely,'}],
+      quiz:[{q:'Why should you explain how you will manage your work?',options:['To fill space','To reassure your manager the work will still be done','It is not necessary'],correct:1,explain:'Managers want to know your duties will be covered.'},{q:'Which detail belongs in point 1?',options:['the course name and duration','your salary','your holiday plans'],correct:0,explain:'Point 1 describes the course itself.'}] },
+
+    { key:'t3', short:'complaint', reader:'the bus company manager', title:'Type 3 — Complaint Letter',
+      context:'There have been several serious problems with the public bus system in your area. Write to the manager of the bus company.',
+      bullets:['Describe the problems','Explain how they affect passengers','Suggest some improvements'],
+      purposeOpts:['thank the company','report problems and suggest improvements','apply for a driver job','apologise to the company'],purposeCorrect:1,purposeExplain:'You report problems → a complaint letter.',
+      openOpts:['I am writing to report the problems regarding the public bus system.','The buses suck, fix them!','I am writing to apply for a job as a driver.'],openCorrect:0,openExplain:'A polite, formal way to report problems.',
+      vocab:['experience serious problems','out-of-date timetables','affect passengers','overcrowded buses','suggest improvements'],
+      connectors:['To begin with,','Besides that,','Last but not least,'],
+      orderItems:['Dear Sir or Madam,','I hope this letter finds you well. There have been several serious problems with the public bus system in my area, so I am writing to report these issues.','To begin with, the buses are often late or do not arrive at all, and the timetables at the stops are out of date.','Besides that, these problems affect passengers badly, as many arrive late for work and the buses are frequently overcrowded.','Last but not least, I would suggest adding more buses during rush hour and updating the timetables regularly.','Thank you for taking the time to read this letter. Should you have any questions, please do not hesitate to contact me.','Yours faithfully,'],
+      model:[{c:'greet',t:'Dear Sir or Madam,'},{t:'\n\n'},{c:'open',fn:'Opening — purpose of the complaint',t:'I hope this letter finds you well. There have been several serious problems with the public bus system in my area, so I am writing to report these issues.'},{t:'\n\n'},{c:'con',t:'To begin with,'},{c:'p1',t:' the buses are often late or do not arrive at all. The timetables at the bus stops are also out of date, which is very confusing for passengers.'},{t:'\n\n'},{c:'con',t:'Besides that,'},{c:'p2',t:' these problems affect passengers badly. Many people arrive late for work or school, and the buses are frequently overcrowded, making the journey uncomfortable and stressful, especially for the elderly.'},{t:'\n\n'},{c:'con',t:'Last but not least,'},{c:'p3',t:' I would like to suggest some improvements. The company should add more buses during rush hour and update the timetables regularly. A mobile app to track buses in real time would also help passengers plan their journeys.'},{t:'\n\n'},{c:'close',t:'Thank you for taking the time to read this letter. Should you have any questions, please do not hesitate to contact me.'},{t:'\n\n'},{c:'sign',t:'Yours faithfully,'}],
+      quiz:[{q:'A complaint letter should stay…',options:['angry and rude','polite and factual','very casual'],correct:1,explain:'Keep complaints polite and specific to be effective.'},{q:'Which is a good suggested improvement?',options:['adding more buses at rush hour','removing all bus stops','raising ticket prices only'],correct:0,explain:'A practical solution that addresses the problem.'}] },
+
+    { key:'t4', short:'job application', reader:'the lifeguard manager', title:'Type 4 — Job Application',
+      context:'Lifeguard assistants are wanted for September to supervise beach activities and observe swimmers. Write to the Lifeguard Manager.',
+      bullets:['Describe your experience and qualifications','Explain why you are suitable','Say what you can contribute to the team'],
+      purposeOpts:['complain about the beach','apply for the lifeguard assistant position','apologise for an accident','ask for a discount'],purposeCorrect:1,purposeExplain:'You are applying for a job → a job application.',
+      openOpts:['I am writing to apply for the position of lifeguard assistant that you advertised.','I wanna be a lifeguard, ok?','I am writing to complain about the beach.'],openCorrect:0,openExplain:'A standard formal job-application opening.',
+      vocab:['apply for a position','relevant experience','a first-aid certificate','suitable for the role','contribute to the team'],
+      connectors:['To begin with,','Furthermore,','Last but not least,'],
+      orderItems:['Dear Sir or Madam,','I hope this letter finds you well. I am writing to apply for the position of lifeguard assistant that you advertised for September.','To begin with, I have relevant experience: I hold a first-aid certificate and last summer I worked as a pool attendant, supervising swimmers.','Furthermore, I believe I am suitable because I am calm, responsible and physically fit, and I can react quickly in an emergency.','Last but not least, I can contribute to your team as a good communicator who works well with others.','Thank you for considering my application. I look forward to hearing from you.','Yours faithfully,'],
+      model:[{c:'greet',t:'Dear Sir or Madam,'},{t:'\n\n'},{c:'open',fn:'Opening — the position you apply for',t:'I hope this letter finds you well. I am writing to apply for the position of lifeguard assistant that you advertised for September.'},{t:'\n\n'},{c:'con',t:'To begin with,'},{c:'p1',t:' I have relevant experience and qualifications for this role. I hold a first-aid certificate and a swimming award, and last summer I worked as a pool attendant, where I supervised swimmers and kept the area safe.'},{t:'\n\n'},{c:'con',t:'Furthermore,'},{c:'p2',t:' I believe I am suitable for the position because I am calm, responsible and physically fit. I can stay alert for long periods and react quickly in an emergency.'},{t:'\n\n'},{c:'con',t:'Last but not least,'},{c:'p3',t:' I am confident I can contribute to your team. I am a good communicator, I work well with others, and I am always willing to help visitors enjoy the beach safely.'},{t:'\n\n'},{c:'close',t:'Thank you for considering my application. I look forward to hearing from you.'},{t:'\n\n'},{c:'sign',t:'Yours faithfully,'}],
+      quiz:[{q:'Which qualification best suits a lifeguard role?',options:['a first-aid certificate','a cooking diploma','a driving licence only'],correct:0,explain:'First-aid and swimming skills are directly relevant.'},{q:'Point 3 should describe…',options:['what you can contribute to the team','your favourite food','the weather'],correct:0,explain:'End by explaining your contribution.'}] },
+
+    { key:'t5', short:'apology', reader:'your boss', title:'Type 5 — Apology Letter',
+      context:'You sent the wrong reports (monthly sales figures instead of quarterly financial summaries) to an important client by mistake. Write to your boss.',
+      bullets:['Apologise for sending the wrong reports','Explain how the mistake happened','Say how you will fix it and prevent it happening again'],
+      purposeOpts:['thank your boss','apologise and explain a mistake','request a pay rise','complain about the client'],purposeCorrect:1,purposeExplain:'You made a mistake → an apology letter.',
+      openOpts:['I am writing to apologise sincerely for sending the wrong reports to the client.','Oops, my bad about the reports!','I am writing to apply for a promotion.'],openCorrect:0,openExplain:'A sincere, formal apology opening.',
+      vocab:['apologise for a mistake','similar file names','make up for the mistake','double-check attachments','prevent a similar error'],
+      connectors:['To explain how this happened,','To make up for it,','To prevent this from happening again,'],
+      orderItems:['Dear Sir or Madam,','I hope this letter finds you well. I am writing to apologise sincerely for sending the wrong reports to our important client yesterday.','To explain how this happened, the two files had very similar names, and I attached the wrong one while rushing to meet the deadline.','To make up for my mistake, I have already sent the client the correct quarterly summaries with a short apology.','To prevent this from happening again, I will rename all files clearly and double-check every attachment before sending.','Once again, please accept my sincere apologies. Thank you for your understanding.','Best regards,'],
+      model:[{c:'greet',t:'Dear Sir or Madam,'},{t:'\n\n'},{c:'open',fn:'Opening — sincere apology and what for',t:'I hope this letter finds you well. I am writing to apologise sincerely for sending the wrong reports — the monthly sales figures instead of the quarterly financial summaries — to our important client yesterday.'},{t:'\n\n'},{c:'con',t:'To explain how this happened,'},{c:'p1',t:' the two files had very similar names and were saved in the same folder. I was in a hurry to meet the deadline and attached the wrong document without checking it carefully.'},{t:'\n\n'},{c:'con',t:'To make up for my mistake,'},{c:'p2',t:' I have already sent the client the correct quarterly summaries with a short apology, and I have confirmed that they received them safely.'},{t:'\n\n'},{c:'con',t:'To prevent this from happening again,'},{c:'p3',t:' I will rename all files clearly and double-check every attachment before sending. I will also ask a colleague to review important reports.'},{t:'\n\n'},{c:'close',t:'Once again, please accept my sincere apologies. Thank you for your understanding.'},{t:'\n\n'},{c:'sign',t:'Best regards,'}],
+      quiz:[{q:'A good apology letter includes…',options:['excuses and blame','a sincere apology, an explanation and a solution','only an apology'],correct:1,explain:'Apologise, explain, and show how you will fix and prevent it.'},{q:'Which phrase prevents future errors?',options:['I will double-check every attachment','I will send more emails','I will work faster'],correct:0,explain:'Checking attachments directly prevents the mistake.'}] },
+
+    { key:'t6', short:'information reply', reader:'a customer', title:'Type 6 — Reply to an Inquiry',
+      context:'You work in a furniture store. A regular customer has asked about a single bed and a wardrobe, and whether the store offers student discounts. Write back to her.',
+      bullets:['Provide details about the single bed and the wardrobe','Say whether the store offers student discounts','Invite her to contact you for further questions'],
+      purposeOpts:['complain to the customer','provide information and answer questions','apologise to the customer','apply for a job'],purposeCorrect:1,purposeExplain:'You answer a customer\'s questions → an information reply.',
+      openOpts:['I am writing to provide you with information regarding the single bed and wardrobe.','Here\'s the stuff you asked about, k?','I am writing to complain about your order.'],openCorrect:0,openExplain:'A polite, formal reply that states its purpose.',
+      vocab:['provide further information','solid pine','available in white','offer a discount','a valid student card'],
+      connectors:['To begin with,','Regarding your question about discounts,','Should you have any further questions,'],
+      orderItems:['Dear Madam,','I hope this letter finds you well. Thank you for your interest in our store. I am writing to provide you with information regarding the single bed and wardrobe, and about student discounts.','To begin with, the single bed is made of solid pine and costs 3,500,000 VND, while the three-door wardrobe is priced at 4,200,000 VND.','Regarding your question about discounts, I am pleased to say that we offer a 10% student discount with a valid student card.','Should you have any further questions, please do not hesitate to contact me. I would be happy to help.','Best regards,'],
+      model:[{c:'greet',t:'Dear Madam,'},{t:'\n\n'},{c:'open',fn:'Opening — thanks and purpose',t:'I hope this letter finds you well. Thank you for your interest in our store. I am writing to provide you with information regarding the single bed and the wardrobe, and to answer your question about student discounts.'},{t:'\n\n'},{c:'con',t:'To begin with,'},{c:'p1',t:' the single bed is made of solid pine and comes with a comfortable mattress. It costs 3,500,000 VND. The wardrobe has three doors and plenty of shelf space, and it is priced at 4,200,000 VND. Both items are available in white or natural wood.'},{t:'\n\n'},{c:'con',t:'Regarding your question about discounts,'},{c:'p2',t:' I am pleased to say that we do offer a 10% student discount. You simply need to show a valid student card when you make your purchase.'},{t:'\n\n'},{c:'p3',fn:'Point 3 — invite further contact',t:'If you would like to see the furniture, you are welcome to visit our showroom at any time during opening hours.'},{t:'\n\n'},{c:'close',t:'Should you have any further questions, please do not hesitate to contact me. I would be happy to help.'},{t:'\n\n'},{c:'sign',t:'Best regards,'}],
+      quiz:[{q:'When replying to a customer you should be…',options:['short and cold','polite and helpful','very informal'],correct:1,explain:'Represent the business politely and helpfully.'},{q:'How should you end an information reply?',options:['invite further questions','say nothing','demand payment'],correct:0,explain:'Invite the customer to contact you again.'}] }
+  ];
+  TYPES.forEach(function(t){ LetterType(host, t); });
+});
+/* ===== SECTION 9 — LANGUAGE BANK ===== */
+section('s9','Language Bank','🏦',9,'Language Bank','Ready-made phrases organised by function. Filter, copy and listen.', function(host){
+  var BANK=[
+    {e:'Dear Sir or Madam,',f:'Greeting (unknown name)',fm:'Formal',vi:'Kính gửi Ông/Bà,',ex:'Dear Sir or Madam, I am writing to…',tags:['formal','opening']},
+    {e:'Dear Mr Brown, / Dear Ms Lan,',f:'Greeting (known name)',fm:'Formal',vi:'Kính gửi Ông Brown / Bà Lan,',ex:'Dear Ms Lan, I hope this letter finds you well.',tags:['formal','opening']},
+    {e:'Dear Jack,',f:'Greeting (friend)',fm:'Informal',vi:'Jack thân mến,',ex:'Dear Jack, it’s so nice to hear from you!',tags:['informal','opening']},
+    {e:'I hope this letter finds you well.',f:'Introducing the purpose',fm:'Formal',vi:'Tôi hy vọng lá thư này đến với ngài khi ngài vẫn khỏe.',ex:'I hope this letter finds you well. I am writing to…',tags:['formal','opening']},
+    {e:'It’s always nice to hear from you.',f:'Introducing the purpose',fm:'Informal',vi:'Thật vui khi nhận được tin từ bạn.',ex:'It’s always nice to hear from you! I’m writing to tell you…',tags:['informal','opening']},
+    {e:'I am writing to… / The purpose of this letter is to…',f:'Stating the purpose',fm:'Formal',vi:'Tôi viết thư này để…',ex:'I am writing to request further information.',tags:['formal','opening','purpose']},
+    {e:'I am writing to express my sincere gratitude for…',f:'Expressing gratitude',fm:'Formal',vi:'Tôi viết thư để bày tỏ lòng biết ơn chân thành về…',ex:'I am writing to express my sincere gratitude for the course.',tags:['formal','purpose','opening']},
+    {e:'I would like to request permission to…',f:'Making a request',fm:'Formal',vi:'Tôi muốn xin phép được…',ex:'I would like to request permission to attend the course.',tags:['formal','purpose']},
+    {e:'I am writing to report the problems regarding…',f:'Making a complaint',fm:'Formal',vi:'Tôi viết thư để phản ánh các vấn đề liên quan đến…',ex:'I am writing to report the problems regarding the bus service.',tags:['formal','purpose','opening']},
+    {e:'I would like to bring to your attention…',f:'Making a complaint',fm:'Formal',vi:'Tôi muốn lưu ý ngài về…',ex:'I would like to bring to your attention the delays.',tags:['formal','purpose','body']},
+    {e:'I especially valued… / I truly enjoyed…',f:'Giving positive feedback',fm:'Formal',vi:'Tôi đặc biệt trân trọng… / Tôi thực sự thích…',ex:'I especially valued the small group sessions.',tags:['formal','body']},
+    {e:'I am writing to apologise for…',f:'Apologising',fm:'Formal',vi:'Tôi viết thư để xin lỗi vì…',ex:'I am writing to apologise for the delay.',tags:['formal','purpose','opening']},
+    {e:'Please accept my sincere apologies.',f:'Apologising',fm:'Formal',vi:'Xin hãy nhận lời xin lỗi chân thành của tôi.',ex:'Please accept my sincere apologies for the error.',tags:['formal','body','closing']},
+    {e:'To explain how this happened,…',f:'Explaining a situation',fm:'Formal',vi:'Để giải thích việc này xảy ra như thế nào,…',ex:'To explain how this happened, the files had similar names.',tags:['formal','body']},
+    {e:'This is because… / The reason is that…',f:'Giving reasons',fm:'Neutral',vi:'Điều này là bởi vì…',ex:'This is because the timetable was out of date.',tags:['formal','body']},
+    {e:'As a result,… / Therefore,…',f:'Describing effects',fm:'Formal',vi:'Kết quả là,… / Do đó,…',ex:'As a result, many passengers arrive late.',tags:['formal','body']},
+    {e:'I would suggest… / The company should…',f:'Suggesting solutions',fm:'Formal',vi:'Tôi xin đề xuất… / Công ty nên…',ex:'I would suggest adding more buses at rush hour.',tags:['formal','body']},
+    {e:'I am writing to apply for the position of…',f:'Applying for a job',fm:'Formal',vi:'Tôi viết thư để ứng tuyển vào vị trí…',ex:'I am writing to apply for the position of lifeguard assistant.',tags:['formal','purpose','opening']},
+    {e:'I believe I am suitable for this position because…',f:'Applying for a job',fm:'Formal',vi:'Tôi tin mình phù hợp với vị trí này vì…',ex:'I believe I am suitable because I am calm and responsible.',tags:['formal','body']},
+    {e:'I am writing to provide you with information regarding…',f:'Providing information',fm:'Formal',vi:'Tôi viết thư để cung cấp cho ngài thông tin về…',ex:'I am writing to provide you with information regarding the bed.',tags:['formal','purpose','opening']},
+    {e:'To begin with,… / Furthermore,… / In addition,…',f:'Adding ideas',fm:'Formal',vi:'Trước hết,… / Hơn nữa,… / Ngoài ra,…',ex:'Furthermore, the course will improve our results.',tags:['formal','body']},
+    {e:'Regarding… / As for… / Moving on to…',f:'Moving between points',fm:'Neutral',vi:'Về vấn đề… / Còn về… / Chuyển sang…',ex:'Regarding your question about discounts, we offer 10%.',tags:['formal','informal','body']},
+    {e:'To answer your first question,… / Speaking of…',f:'Moving between points (informal)',fm:'Informal',vi:'Để trả lời câu hỏi đầu tiên của bạn,…',ex:'To answer your first question, yes, we celebrate it.',tags:['informal','body']},
+    {e:'Last but not least,…',f:'Adding the final point',fm:'Neutral',vi:'Cuối cùng nhưng không kém phần quan trọng,…',ex:'Last but not least, I will manage my workload.',tags:['formal','body']},
+    {e:'Thank you for your consideration.',f:'Closing politely',fm:'Formal',vi:'Cảm ơn ngài đã xem xét.',ex:'Thank you for your consideration.',tags:['formal','closing']},
+    {e:'I look forward to hearing from you.',f:'Closing politely',fm:'Formal',vi:'Tôi mong sớm nhận được hồi âm từ ngài.',ex:'I look forward to hearing from you.',tags:['formal','closing']},
+    {e:'Should you have any questions, please do not hesitate to contact me.',f:'Closing politely',fm:'Formal',vi:'Nếu ngài có bất kỳ câu hỏi nào, xin đừng ngần ngại liên hệ với tôi.',ex:'Should you have any questions, please do not hesitate to contact me.',tags:['formal','closing']},
+    {e:'Looking forward to hearing from you soon!',f:'Closing (informal)',fm:'Informal',vi:'Mong sớm nhận được tin từ bạn!',ex:'Looking forward to hearing from you soon!',tags:['informal','closing']},
+    {e:'Take care and keep me updated!',f:'Closing (informal)',fm:'Informal',vi:'Giữ gìn sức khỏe và cập nhật tin cho mình nhé!',ex:'Take care and keep me updated!',tags:['informal','closing']},
+    {e:'Yours faithfully,',f:'Sign-off (formal, unknown name)',fm:'Formal',vi:'Trân trọng, (khi không biết tên)',ex:'Yours faithfully, [Name]',tags:['formal','closing']},
+    {e:'Best regards, / Sincerely,',f:'Sign-off (formal)',fm:'Formal',vi:'Trân trọng,',ex:'Best regards, [Name]',tags:['formal','closing']},
+    {e:'Best wishes, / Warm regards, / Take care,',f:'Sign-off (informal)',fm:'Informal',vi:'Thân ái, / Thân mến,',ex:'Best wishes, [Name]',tags:['informal','closing']}
+  ];
+  var FILTERS=[['all','All'],['formal','Formal'],['informal','Informal'],['opening','Opening'],['body','Body'],['closing','Closing'],['purpose','Letter purpose']];
+  var d=document.createElement('div');
+  d.innerHTML='<div class="filters" id="lbFilters">'+FILTERS.map(function(f,i){return '<button data-f="'+f[0]+'" class="'+(i===0?'on':'')+'">'+f[1]+'</button>';}).join('')+'</div><div id="lbList"></div>';
+  host.appendChild(d);
+  var listEl=d.querySelector('#lbList'), current='all';
+  function render(){
+    listEl.innerHTML=BANK.filter(function(it){ return current==='all'||it.tags.indexOf(current)>=0; }).map(function(it,idx){
+      var pillCls=it.fm==='Formal'?'f':it.fm==='Informal'?'i':'body';
+      return '<div class="lang-item"><div class="meta"><span class="expr">'+it.e+'</span>'+
+        '<button class="btn sm gray copybtn" data-copy="'+esc(it.e)+'">⧉ Copy</button>'+
+        '<button class="btn sm gray" data-speak="'+esc(it.e)+'">🔊</button></div>'+
+        '<div class="meta"><span class="fn">🔧 '+it.f+'</span> <span class="pill '+pillCls+'">'+it.fm+'</span></div>'+
+        '<div class="vi">🇻🇳 '+it.vi+'</div><div class="ex"><b>Example:</b> '+it.ex+'</div></div>';
+    }).join('') || '<p class="sec-sub">No items.</p>';
+    listEl.querySelectorAll('[data-copy]').forEach(function(b){ b.onclick=function(){ copyText(b.dataset.copy, b); }; });
+    listEl.querySelectorAll('[data-speak]').forEach(function(b){ b.onclick=function(){ speak(b.dataset.speak); }; });
+  }
+  d.querySelectorAll('#lbFilters button').forEach(function(b){ b.onclick=function(){ current=b.dataset.f; d.querySelectorAll('#lbFilters button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); render(); }; });
+  render();
+});
+/* ===== SECTION 10 — VOCABULARY & COLLOCATIONS ===== */
+var VOCAB=[
+  {e:'express (my) gratitude',pos:'verb phrase',def:'to say thank you sincerely',vi:'bày tỏ lòng biết ơn',ex:'I am writing to express my gratitude for the course.',fm:'Formal'},
+  {e:'provide feedback',pos:'verb phrase',def:'to give your opinion about something',vi:'đưa ra phản hồi/nhận xét',ex:'The dean asked me to provide feedback on the training.',fm:'Formal'},
+  {e:'request permission',pos:'verb phrase',def:'to ask officially to be allowed to do something',vi:'xin phép',ex:'I would like to request permission to attend the course.',fm:'Formal'},
+  {e:'attend a training course',pos:'verb phrase',def:'to take part in a course',vi:'tham gia một khóa đào tạo',ex:'I hope to attend a training course next month.',fm:'Neutral'},
+  {e:'bring an issue to someone’s attention',pos:'expression',def:'to make someone notice a problem',vi:'lưu ý ai đó về một vấn đề',ex:'I would like to bring this issue to your attention.',fm:'Formal'},
+  {e:'experience serious problems',pos:'verb phrase',def:'to have big difficulties',vi:'gặp phải vấn đề nghiêm trọng',ex:'Passengers experience serious problems every morning.',fm:'Neutral'},
+  {e:'affect passengers',pos:'verb phrase',def:'to have an impact on the people travelling',vi:'ảnh hưởng đến hành khách',ex:'The delays affect passengers badly.',fm:'Neutral'},
+  {e:'suggest improvements',pos:'verb phrase',def:'to propose ways to make something better',vi:'đề xuất cải tiến',ex:'I would like to suggest some improvements.',fm:'Formal'},
+  {e:'apply for a position',pos:'verb phrase',def:'to formally ask for a job',vi:'ứng tuyển vào một vị trí',ex:'I am writing to apply for the position of assistant.',fm:'Formal'},
+  {e:'relevant experience',pos:'noun phrase',def:'useful experience connected to the job',vi:'kinh nghiệm liên quan',ex:'I have relevant experience as a pool attendant.',fm:'Neutral'},
+  {e:'suitable for the role',pos:'adjective phrase',def:'right or appropriate for the job',vi:'phù hợp với vai trò',ex:'I believe I am suitable for the role.',fm:'Formal'},
+  {e:'contribute to the team',pos:'verb phrase',def:'to add something valuable to a group',vi:'đóng góp cho đội/nhóm',ex:'I am confident I can contribute to the team.',fm:'Neutral'},
+  {e:'apologise for a mistake',pos:'verb phrase',def:'to say sorry for an error',vi:'xin lỗi vì một sai sót',ex:'I am writing to apologise for my mistake.',fm:'Formal'},
+  {e:'make up for a mistake',pos:'verb phrase',def:'to do something to correct an error',vi:'bù đắp cho một sai sót',ex:'To make up for it, I have sent the correct file.',fm:'Neutral'},
+  {e:'prevent a similar error',pos:'verb phrase',def:'to stop the same mistake happening again',vi:'ngăn ngừa lỗi tương tự',ex:'To prevent a similar error, I will double-check everything.',fm:'Formal'},
+  {e:'provide further information',pos:'verb phrase',def:'to give more details',vi:'cung cấp thêm thông tin',ex:'I am happy to provide further information.',fm:'Formal'},
+  {e:'offer a discount',pos:'verb phrase',def:'to give a reduced price',vi:'giảm giá / ưu đãi',ex:'We offer a 10% discount for students.',fm:'Neutral'},
+  {e:'regarding your question',pos:'expression',def:'about the question you asked',vi:'về câu hỏi của bạn',ex:'Regarding your question, the bed costs 3,500,000 VND.',fm:'Formal'},
+  {e:'do not hesitate to contact me',pos:'expression',def:'please feel free to contact me',vi:'đừng ngần ngại liên hệ với tôi',ex:'Should you have questions, do not hesitate to contact me.',fm:'Formal'},
+  {e:'look forward to hearing from you',pos:'expression',def:'to be pleased to expect a reply',vi:'mong nhận được hồi âm từ bạn',ex:'I look forward to hearing from you.',fm:'Formal'},
+  {e:'in good health and high spirits',pos:'expression',def:'healthy and happy',vi:'khỏe mạnh và vui vẻ',ex:'I hope this letter finds you in good health and high spirits.',fm:'Informal'},
+  {e:'keep me updated',pos:'expression',def:'tell me your news',vi:'cập nhật tin cho mình',ex:'Take care and keep me updated!',fm:'Informal'}
+];
+section('s10','Vocabulary','📚',10,'Vocabulary &amp; Collocations','22 key words and chunks for letter writing — study them, then drill with flashcards.', function(host){
+  block(host,'📖 Word & collocation list', function(d){
+    d.innerHTML=VOCAB.map(function(v){
+      var pillCls=v.fm==='Formal'?'f':v.fm==='Informal'?'i':'body';
+      return '<div class="lang-item"><div class="meta"><span class="expr">'+v.e+'</span> <span class="pill open">'+v.pos+'</span> <span class="pill '+pillCls+'">'+v.fm+'</span> <button class="btn sm gray" data-speak="'+esc(v.e)+'">🔊</button></div>'+
+        '<div class="fn">'+v.def+'</div><div class="vi">🇻🇳 '+v.vi+'</div><div class="ex"><b>Example:</b> '+v.ex+'</div></div>';
+    }).join('');
+    d.querySelectorAll('[data-speak]').forEach(function(b){ b.onclick=function(){ speak(b.dataset.speak); }; });
+  });
+  block(host,'🃏 Flashcards', '<p class="sec-sub">Tap the card to flip. Use the controls to move, shuffle, listen and mark words as learned.</p>');
+  Flashcards(host, VOCAB.map(function(v){ return {front:v.e, def:v.def, vi:v.vi, fn:v.pos+' · '+v.fm, ex:v.ex}; }));
+});
+/* ===== SECTION 11 — VOCABULARY & LANGUAGE PRACTICE ===== */
+section('s11','Practice','🎮',11,'Vocabulary &amp; Language Practice','Nine kinds of practice — every activity gives feedback, explains answers and adds to your score.', function(host){
+  block(host,'1️⃣ Meaning matching', '');
+  Match(host,{id:'p-meaning',sec:'s11',title:'Match each expression to its meaning',
+    left:['express my gratitude','suggest improvements','apply for a position','offer a discount','do not hesitate to contact me'],
+    right:['to formally ask for a job','to propose better ways of doing something','to give a lower price','please feel free to contact me','to thank someone sincerely'],
+    answer:[4,1,0,2,3],
+    explain:['gratitude = sincere thanks','improvements = better ways','apply = ask for a job','discount = lower price','do not hesitate = feel free to contact']});
+  block(host,'2️⃣ Expression → function', '');
+  Match(host,{id:'p-func',sec:'s11',title:'What is each expression used for?',
+    left:['I am writing to apologise for…','Furthermore,…','Yours faithfully,','I would like to request permission to…','Should you have any questions,…'],
+    right:['Adding an idea','A formal sign-off','Making a request','Apologising','Closing politely'],
+    answer:[3,0,1,2,4],
+    explain:['apologise → apology','Furthermore → adding an idea','Yours faithfully → sign-off','request permission → request','Should you have… → polite closing']});
+  block(host,'3️⃣ Multiple choice', '');
+  MCQ(host,{id:'p-mcq',sec:'s11',title:'Choose the best option',questions:[
+    {q:'Which word completes: "I am writing to ___ for the position of assistant."',options:['apply','applying','applied'],correct:0,explain:'After "to" use the base verb: to apply.'},
+    {q:'Which is a formal connector?',options:['Anyway,','Furthermore,','By the way,'],correct:1,explain:'"Furthermore," is formal; the others are informal.'},
+    {q:'Choose the correct collocation:',options:['make a mistake','do a mistake','have a mistake'],correct:0,explain:'We say "make a mistake".'}
+  ]});
+  block(host,'4️⃣ Gap-fill', '');
+  Gap(host,{id:'p-gap',sec:'s11',intro:'Complete the formal sentences.',parts:[
+    'I am writing to ', {options:['request','requesting','requested'],correct:0,explain:'After "to" use the base form.'},
+    ' permission to attend the course. ',
+    {options:['Furthermore,','Take care,','Cheers,'],correct:0,explain:'A formal additive connector.'},
+    ' it will improve my skills. Thank you for your ',
+    {options:['consideration','considering','considerate'],correct:0,explain:'"Thank you for your consideration." is the fixed phrase.'}, '.'
+  ]});
+  block(host,'5️⃣ Sentence completion', '');
+  MCQ(host,{id:'p-complete',sec:'s11',title:'Complete each sentence',questions:[
+    {q:'"To make up for my mistake, I ___ the correct file."',options:['have already sent','sending','sends'],correct:0,explain:'Present perfect fits a recent completed action.'},
+    {q:'"I look forward ___ from you."',options:['to hearing','to hear','hearing'],correct:0,explain:'"look forward to + -ing".'}
+  ]});
+  block(host,'6️⃣ Formal or informal?', '');
+  Classify(host,{id:'p-classify',sec:'s11',title:'Sort these expressions',
+    buckets:[{k:'f',label:'Formal',cls:'f'},{k:'i',label:'Informal',cls:'i'}],
+    items:[
+      {t:'I would appreciate it if you could…',b:'f',e:'A polite, indirect request → formal.'},
+      {t:'Drop me a line soon!',b:'i',e:'Casual → informal.'},
+      {t:'Please accept my sincere apologies.',b:'f',e:'Formal apology.'},
+      {t:'Catch you later!',b:'i',e:'Very casual → informal.'},
+      {t:'I am writing to inquire about…',b:'f',e:'Formal inquiry.'},
+      {t:'Guess what happened!',b:'i',e:'Chatty → informal.'}
+    ]});
+  block(host,'7️⃣ Collocation building', '');
+  Match(host,{id:'p-colloc',sec:'s11',title:'Match to build correct collocations',
+    left:['attend a','request','suggest','relevant','offer a'],
+    right:['discount','training course','permission','experience','improvements'],
+    answer:[1,2,4,3,0],
+    explain:['attend a training course','request permission','suggest improvements','relevant experience','offer a discount']});
+  block(host,'8️⃣ Connector selection', '');
+  Gap(host,{id:'p-conn',sec:'s11',intro:'Choose the best connector for each formal gap.',parts:[
+    'I enjoyed the course. ', {options:['However,','Yay,','Lol,'],correct:0,explain:'Contrast connector.'},
+    ' it was too short. ', {options:['In addition,','Anyway,','So basically,'],correct:0,explain:'Adds another idea formally.'},
+    ' the room was crowded.'
+  ]});
+  block(host,'9️⃣ Error correction', '');
+  Correct(host,{id:'p-error',sec:'s11',title:'Fix the error in each sentence',items:[
+    {wrong:'I am writing for apply for the job.',accept:['I am writing to apply for the job.'],explain:'Use "to apply", not "for apply".'},
+    {wrong:'I look forward to hear from you.',accept:['I look forward to hearing from you.'],explain:'"look forward to + -ing".'},
+    {wrong:'Thank you for your considering.',accept:['Thank you for your consideration.'],explain:'The noun is "consideration".'}
+  ]});
+  block(host,'🔟 Drag & drop: order the paragraph', '');
+  Order(host,{id:'p-order',sec:'s11',intro:'Arrange these lines into a coherent formal opening paragraph.',items:[
+    'Dear Sir or Madam,','I hope this letter finds you well.','I am writing to inquire about the English course advertised on your website.','In particular, I would like to know the start date and the fees.'
+  ]});
+});
+/* ===== SECTION 12 — GRAMMAR & SENTENCE STRUCTURES ===== */
+section('s12','Grammar','🔧',12,'Grammar &amp; Sentence Structures','Six B1 structures that make your letters clearer and more polite — with form, examples and practice.', function(host){
+  var G=[
+    {title:'Giving reasons',fm:'Neutral / Formal',form:'because + clause · because of + noun · since + clause · This is because…',ex:['I am late because the bus did not arrive.','The delay happened because of heavy traffic.']},
+    {title:'Describing results',fm:'Formal',form:'so + clause · Therefore, … · As a result, … · This means that…',ex:['The buses are late, so passengers miss work.','The files had similar names. As a result, I sent the wrong one.']},
+    {title:'Making polite requests',fm:'Formal',form:'Could you please…? · I would appreciate it if you could… · Would it be possible to…?',ex:['Could you please send me the details?','I would appreciate it if you could reply by Friday.']},
+    {title:'Making suggestions',fm:'Formal',form:'I suggest that + subject + base verb · The company should… · It would be helpful to… · One possible solution would be to…',ex:['I suggest that the company add more buses.','One possible solution would be to update the timetables.']},
+    {title:'Apologising & explaining',fm:'Formal',form:'I sincerely apologise for… · The mistake occurred because… · I will make sure that… · To prevent this from happening again,…',ex:['I sincerely apologise for the error.','To prevent this from happening again, I will double-check every file.']},
+    {title:'Expressing suitability',fm:'Formal',form:'I believe I am suitable for this position because… · I have experience in… · I would be able to contribute by…',ex:['I believe I am suitable because I am responsible.','I would be able to contribute by helping visitors stay safe.']}
+  ];
+  block(host,'📐 The six structures', function(d){
+    d.innerHTML=G.map(function(g){
+      return '<div class="card"><h3 style="margin:0 0 4px">'+g.title+' <span class="pill f" style="vertical-align:middle">'+g.fm+'</span></h3>'+
+        '<div class="fn" style="color:var(--muted)"><b>Form:</b> '+g.form+'</div>'+
+        '<ul class="clean">'+g.ex.map(function(e){return '<li>'+e+'</li>';}).join('')+'</ul></div>';
+    }).join('');
+  });
+  block(host,'✍️ Controlled practice', '');
+  Gap(host,{id:'g-practice',sec:'s12',intro:'Choose the correct structure for each gap.',parts:[
+    'Many passengers arrive late ', {options:['because of','so','therefore'],correct:0,explain:'"because of + noun" gives the reason.'},
+    ' the delays. ', {options:['As a result,','Because,','Since,'],correct:0,explain:'"As a result," introduces the effect.'},
+    ' the company is losing customers. ',
+    {options:['Could you please','You must','Gimme'],correct:0,explain:'A polite request structure.'},
+    ' add more buses? I ', {options:['suggest that','suggests','suggesting'],correct:0,explain:'"I suggest that + subject + base verb".'},
+    ' the timetables be updated.'
+  ]});
+  block(host,'🩹 Error correction', '');
+  Correct(host,{id:'g-error',sec:'s12',title:'Correct the grammar',items:[
+    {wrong:'I am suitable because of I have experience.',accept:['I am suitable because I have experience.'],explain:'Use "because + clause", not "because of + clause".'},
+    {wrong:'Could you please to send the report?',accept:['Could you please send the report?'],explain:'After "Could you please" use the base verb (no "to").'},
+    {wrong:'I suggest that the company adds more buses.',accept:['I suggest that the company add more buses.'],explain:'After "suggest that" use the base form: "add".'},
+    {wrong:'The bus was late, therefore I missed work, so I was upset.',accept:['The bus was late, so I missed work.','The bus was late. Therefore, I missed work.'],explain:'Avoid chaining result connectors; keep one clear result.'}
+  ]});
+});
+/* ===== SECTION 13 — PLANNING A LETTER ===== */
+section('s13','Planner','🗺️',13,'Planning a Letter','Plan every part before you write. Add or remove points, then transfer your plan to the writing editor.', function(host){
+  var P=state.plan.planner=state.plan.planner||{reader:'',tone:'',purpose:'',greeting:'',opening:'',closing:'',signoff:'',points:[{p:'',d:''},{p:'',d:''},{p:'',d:''}]};
+  var d=document.createElement('div'); host.appendChild(d);
+  function render(){
+    d.innerHTML='<div class="card">'+
+      '<div class="grid2">'+
+      field('reader','👤 Reader','e.g. my penfriend / the bus manager')+
+      '<div class="field"><label>🎭 Formal or informal?</label><select data-k="tone"><option value="">— choose —</option><option>Informal</option><option>Formal</option></select></div>'+
+      '</div>'+
+      field('purpose','🎯 Purpose','e.g. to complain about the bus service')+
+      '<div class="grid2">'+field('greeting','✋ Greeting','e.g. Dear Sir or Madam,')+field('opening','🚪 Opening line','e.g. I am writing to…')+'</div>'+
+      '<h3 style="margin:14px 0 4px">📌 Prompt points</h3><div id="ptWrap"></div>'+
+      '<div class="btn-row"><button class="btn sm ghost" data-a="add">＋ Add point</button><button class="btn sm gray" data-a="del">－ Remove last</button></div>'+
+      '<div class="grid2" style="margin-top:10px">'+field('closing','👋 Closing','e.g. Thank you for your consideration.')+field('signoff','✍️ Sign-off','e.g. Yours faithfully,')+'</div>'+
+      '<div class="btn-row"><button class="btn sm" data-a="transfer">➡️ Transfer to editor</button><button class="btn sm gray" data-a="copy">⧉ Copy plan</button><button class="btn sm gray" data-a="clear">🗑️ Clear plan</button><span class="sec-sub">Saves automatically.</span></div>'+
+      '</div>';
+    var pw=d.querySelector('#ptWrap');
+    pw.innerHTML=P.points.map(function(pt,i){return '<div class="card" style="margin:8px 0;background:#fff"><div class="field"><label>Point '+(i+1)+'</label><input data-pt="'+i+'" data-f="p" value="'+esc(pt.p)+'" placeholder="Main idea for this bullet point"></div><div class="field"><label>Supporting details</label><input data-pt="'+i+'" data-f="d" value="'+esc(pt.d)+'" placeholder="Examples / reasons / extra details"></div></div>';}).join('');
+    // bind simple fields
+    d.querySelectorAll('[data-k]').forEach(function(el){ var k=el.dataset.k; if(P[k]!==undefined){ el.value=P[k]; } el.oninput=el.onchange=function(){ P[k]=el.value; save(); }; });
+    pw.querySelectorAll('[data-pt]').forEach(function(el){ el.oninput=function(){ P.points[+el.dataset.pt][el.dataset.f]=el.value; save(); }; });
+    d.querySelector('[data-a="add"]').onclick=function(){ P.points.push({p:'',d:''}); save(); render(); };
+    d.querySelector('[data-a="del"]').onclick=function(){ if(P.points.length>1){P.points.pop(); save(); render();} };
+    d.querySelector('[data-a="clear"]').onclick=function(){ if(confirm('Clear the whole plan?')){ state.plan.planner={reader:'',tone:'',purpose:'',greeting:'',opening:'',closing:'',signoff:'',points:[{p:'',d:''},{p:'',d:''},{p:'',d:''}]}; P=state.plan.planner; save(); render(); } };
+    d.querySelector('[data-a="copy"]').onclick=function(){ copyText(planText(), this); };
+    d.querySelector('[data-a="transfer"]').onclick=function(){ state.writing=planScaffold(); save(); toast('Plan sent to the writing editor (Section 14).'); goto('s14'); };
+    function field(k,label,ph){ return '<div class="field"><label>'+label+'</label><input data-k="'+k+'" value="'+esc(P[k]||'')+'" placeholder="'+ph+'"></div>'; }
+  }
+  function planText(){
+    var s='LETTER PLAN\nReader: '+P.reader+'\nTone: '+P.tone+'\nPurpose: '+P.purpose+'\nGreeting: '+P.greeting+'\nOpening: '+P.opening+'\n';
+    P.points.forEach(function(pt,i){ s+='Point '+(i+1)+': '+pt.p+'\n   Details: '+pt.d+'\n'; });
+    s+='Closing: '+P.closing+'\nSign-off: '+P.signoff+'\n'; return s;
+  }
+  function planScaffold(){
+    var conns=['To begin with,','Furthermore,','In addition,','Besides that,','Last but not least,'];
+    var s=(P.greeting||'Dear ...,')+'\n\n'+(P.opening||'I am writing to ...')+'\n\n';
+    P.points.forEach(function(pt,i){ var c=(i===P.points.length-1)?'Last but not least,':(conns[i]||'Next,'); s+=c+' '+(pt.p||'...')+(pt.d?' '+pt.d:'')+'\n\n'; });
+    s+=(P.closing||'Thank you for your time.')+'\n\n'+(P.signoff||'Best regards,'); return s;
+  }
+  render();
+});
+/* ===== SECTION 14 — TIMED WRITING PRACTICE ===== */
+section('s14','Write','⏱️',14,'Timed Writing Practice','Choose a prompt, start the 20-minute timer, and write at least 120 words. Your work saves automatically.', function(host){
+  if(!state.writePrompt) state.writePrompt=WRITING_PROMPTS[0].id;
+  var d=document.createElement('div'); host.appendChild(d);
+  d.innerHTML=
+    '<div class="field"><label>📋 Choose a prompt</label><select id="wPrompt">'+WRITING_PROMPTS.map(function(p){return '<option value="'+p.id+'">'+p.label+'</option>';}).join('')+'</select></div>'+
+    '<div class="callout note" id="wPromptBox"></div>'+
+    '<div class="card"><div class="wr-stats" style="align-items:center">'+
+      '<div class="timer-big" id="wTimer">20:00</div>'+
+      '<button class="btn sm" data-a="start">▶ Start</button>'+
+      '<button class="btn sm ghost" data-a="pause">⏸ Pause</button>'+
+      '<button class="btn sm ghost" data-a="resume">⏵ Resume</button>'+
+      '<button class="btn sm gray" data-a="treset">↺ Reset timer</button>'+
+      '<button class="btn sm gray" data-a="focus" style="margin-left:auto">⛶ Focus mode</button>'+
+    '</div></div>'+
+    '<div class="writing-area" id="wArea">'+
+      '<textarea id="writeText" placeholder="Write your letter here...&#10;&#10;Remember: greeting, opening/purpose, one paragraph per point, closing, sign-off."></textarea>'+
+      '<div class="wr-stats">'+
+        '<div class="stat" id="wWords"><span>0</span><small>words (target ≥120)</small></div>'+
+        '<div class="stat" id="wParas"><span>0</span><small>paragraphs</small></div>'+
+        '<div class="stat" id="wTimeStat"><span>20:00</span><small>time left</small></div>'+
+      '</div>'+
+      '<div class="feedback" id="wWarn"></div>'+
+      '<div class="grid2">'+
+        '<div class="card" style="background:#fff"><b>✅ Prompt-point checklist</b><div class="checklist" id="wPoints"></div></div>'+
+        '<div class="card" style="background:#fff"><b>🎭 Tone checklist</b><div class="checklist" id="wTone"></div></div>'+
+      '</div>'+
+      '<div class="btn-row">'+
+        '<button class="btn sm gray" data-a="copy">⧉ Copy</button>'+
+        '<button class="btn sm gray" data-a="download">⬇ Download .txt</button>'+
+        '<button class="btn sm gray" data-a="clear">🗑️ Clear</button>'+
+        '<button class="btn sm" onclick="goto(\'s15\')">Run automated checks →</button>'+
+      '</div>'+
+    '</div>';
+  var ta=d.querySelector('#writeText'), sel=d.querySelector('#wPrompt'), timerEl=d.querySelector('#wTimer'), timeStat=d.querySelector('#wTimeStat span');
+  TIMER.els=[timerEl, timeStat];
+  sel.value=state.writePrompt; ta.value=state.writing||'';
+  function toneChecklist(p){
+    var f=['Correct greeting for the reader','Consistent formal/informal tone','Appropriate sign-off'];
+    return f;
+  }
+  function drawPrompt(){
+    var p=currentPrompt();
+    d.querySelector('#wPromptBox').innerHTML='<b>Task ('+p.tone+', ≥120 words, ~20 min):</b> Answer every point below.<ul class="clean" style="margin:6px 0">'+p.points.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+    d.querySelector('#wPoints').innerHTML=p.points.map(function(x,i){return '<label><input type="checkbox"> Point '+(i+1)+': '+x+'</label>';}).join('');
+    d.querySelector('#wTone').innerHTML=toneChecklist(p).map(function(x){return '<label><input type="checkbox"> '+x+'</label>';}).join('');
+  }
+  function update(){
+    var w=wordCount(ta.value), pr=paraCount(ta.value);
+    var ww=d.querySelector('#wWords'); ww.querySelector('span').textContent=w; ww.className='stat '+(w>=120?'okc':w>0?'warnc':'');
+    d.querySelector('#wParas span').textContent=pr;
+    var warn=d.querySelector('#wWarn');
+    if(w>0&&w<120){ warn.className='feedback show partial'; warn.textContent='⚠ You have '+w+' words — write at least '+(120-w)+' more to reach 120.'; }
+    else if(w>=120){ warn.className='feedback show good'; warn.textContent='✓ You have reached the 120-word minimum. Now check your points and tone.'; }
+    else { warn.className='feedback'; }
+  }
+  ta.oninput=function(){ state.writing=ta.value; save(); update(); };
+  sel.onchange=function(){ state.writePrompt=sel.value; save(); drawPrompt(); };
+  d.querySelector('[data-a="start"]').onclick=timerStart;
+  d.querySelector('[data-a="pause"]').onclick=timerStop;
+  d.querySelector('[data-a="resume"]').onclick=timerStart;
+  d.querySelector('[data-a="treset"]').onclick=timerReset;
+  d.querySelector('[data-a="focus"]').onclick=function(){ var a=d.querySelector('#wArea'); var on=a.classList.toggle('focus-mode'); this.textContent=on?'✕ Exit focus':'⛶ Focus mode'; if(on){ var ex=document.createElement('div'); } };
+  d.querySelector('[data-a="copy"]').onclick=function(){ copyText(ta.value, this); };
+  d.querySelector('[data-a="download"]').onclick=function(){ var blob=new Blob([ta.value],{type:'text/plain'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='my-vstep-letter.txt'; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);},1000); };
+  d.querySelector('[data-a="clear"]').onclick=function(){ if(confirm('Clear your writing? This cannot be undone.')){ ta.value=''; state.writing=''; save(); update(); } };
+  drawPrompt(); update(); timerRender();
+});
+/* ===== SECTION 15 — AUTOMATED WRITING CHECKS ===== */
+section('s15','Checks','🔎',15,'Automated Writing Checks','Rule-based checks on the letter you wrote in Section 14. These are supportive suggestions, not a score.', function(host){
+  var d=document.createElement('div'); host.appendChild(d);
+  d.innerHTML='<div class="callout">ℹ️ This automated check is based on <b>simple writing rules</b> and does <b>not</b> replace feedback from a qualified teacher.</div>'+
+    '<div class="btn-row"><button class="btn" data-a="run">🔎 Check my writing</button><button class="btn ghost" onclick="goto(\'s14\')">← Back to editor</button></div>'+
+    '<div id="checkOut"></div>';
+  d.querySelector('[data-a="run"]').onclick=function(){ runChecks(d.querySelector('#checkOut')); };
+});
+function runChecks(out){
+  var text=(state.writing||'').trim();
+  if(!text){ out.innerHTML='<div class="feedback show bad">You have not written anything yet. Go to Section 14 and write your letter first.</div>'; return; }
+  var p=currentPrompt(); var formal=(p.tone==='Formal');
+  var lower=text.toLowerCase(); var w=wordCount(text); var paras=paraCount(text);
+  var sentences=text.split(/[.!?]+/).filter(function(s){return s.trim().length>0;});
+  var connectors=['to begin with','furthermore','in addition','besides','however','last but not least','regarding','as for','moreover','therefore','as a result','to answer','speaking of','finally','moving on'];
+  var usedConn=connectors.filter(function(c){return lower.indexOf(c)>=0;});
+  var closings=['thank you','look forward','looking forward','take care','do not hesitate','consideration','keep me updated'];
+  var hasClose=closings.some(function(c){return lower.indexOf(c)>=0;});
+  var signoffs=['best regards','sincerely','yours faithfully','best wishes','warm regards','take care','kind regards'];
+  var lastChunk=lower.slice(-60); var hasSign=signoffs.some(function(s){return lastChunk.indexOf(s)>=0;});
+  var hasGreet=/^\s*(dear|hi|hello)\b/i.test(text);
+  var hasOpening=/(writing to|hope this letter finds|purpose of this letter|nice to hear from you)/i.test(lower);
+  var contractions=(text.match(/\b\w+['’](m|re|ve|ll|d|s|t)\b|\bn['’]t\b|\bcan['’]t\b|\bwon['’]t\b|\bdon['’]t\b/gi)||[]);
+  var longSentences=sentences.filter(function(s){return wordCount(s)>40;});
+  // repeated basic words
+  var words=(lower.match(/[a-z']+/g)||[]); var basic=['and','very','good','nice','big','get','got','thing','so','really','a lot'];
+  var freq={}; words.forEach(function(x){ if(basic.indexOf(x)>=0) freq[x]=(freq[x]||0)+1; });
+  var overused=Object.keys(freq).filter(function(k){return freq[k]>=4;});
+  var informalMarkers=['hey','hiya','wanna','gonna','gimme','lol','cool','stuff','kinda','yeah','ok','okay','cheers','a lot of','my bad'];
+  var foundInformal=informalMarkers.filter(function(m){return new RegExp('\\b'+m.replace(' ','\\s')+'\\b').test(lower);});
+
+  function row(ok,label,detail,warn){ var cls=ok?'good':(warn?'partial':'bad'); var icon=ok?'✓':(warn?'⚠':'✗'); return '<div class="feedback show '+cls+'" style="margin:6px 0"><b>'+icon+' '+label+'</b>'+(detail?' — '+detail:'')+'</div>'; }
+  var html='<h3>Results</h3>';
+  html+=row(w>=120,'At least 120 words', 'You wrote '+w+' words.'+(w<120?' Add '+(120-w)+' more.':''));
+  html+=row(hasGreet,'Greeting present', hasGreet?'Good — your letter starts with a greeting.':'Start with a greeting such as "Dear ...".');
+  html+=row(hasOpening,'Opening purpose present', hasOpening?'You state why you are writing.':'Add an opening like "I am writing to…".');
+  html+=row(paras>=3,'Uses paragraphs', 'Detected '+paras+' paragraph(s). Aim for one per point.', paras>=2&&paras<3);
+  html+=row(paras>=p.points.length,'Each point may be addressed','This prompt has '+p.points.length+' points; you have '+paras+' paragraph(s). Check each point is answered.', paras>=Math.max(2,p.points.length-1));
+  html+=row(usedConn.length>=2,'Connectors used', usedConn.length?'Found: '+usedConn.join(', ')+'.':'Add connectors like "To begin with,", "Furthermore,".', usedConn.length===1);
+  html+=row(hasClose,'Closing present', hasClose?'You close politely.':'Add a closing such as "I look forward to hearing from you.".');
+  html+=row(hasSign,'Sign-off present', hasSign?'A sign-off was detected near the end.':'End with a sign-off such as "Best regards,".');
+  if(formal){ html+=row(contractions.length===0,'No contractions (formal letter)', contractions.length?'Found: '+contractions.slice(0,6).join(', ')+'. Write full forms in a formal letter.':'Great — no contractions.', contractions.length>0&&contractions.length<=2); }
+  html+=row(foundInformal.length===0 || !formal,'Tone consistency', foundInformal.length&&formal?'Informal words found in a formal letter: '+foundInformal.join(', ')+'.':'Tone looks consistent.', foundInformal.length>0);
+  html+=row(longSentences.length===0,'Sentence length', longSentences.length?longSentences.length+' very long sentence(s) may need splitting.':'No overly long sentences.', longSentences.length>0);
+  html+=row(overused.length===0,'Word variety', overused.length?'Repeated basic words: '+overused.map(function(k){return k+' ('+freq[k]+'×)';}).join(', ')+'. Try synonyms.':'Good variety of vocabulary.', overused.length>0);
+  html+='<div class="callout tip" style="margin-top:14px">💡 Use these suggestions to revise your letter, then compare it with a model answer in Section 17.</div>';
+  out.innerHTML=html;
+  state.done['checks-run']=true; save();
+}
+/* ===== SECTION 16 — SELF-ASSESSMENT RUBRIC ===== */
+section('s16','Rubric','📋',16,'Self-Assessment Rubric','Rate your own letter honestly. This is a learning tool, not an official VSTEP band score.', function(host){
+  var CATS=[
+    ['task','Task completion','Did you answer every prompt point?'],
+    ['tone','Appropriate tone','Formal/informal used consistently?'],
+    ['org','Organisation & paragraphing','Clear paragraphs, one point each?'],
+    ['vocab','Vocabulary & collocations','Varied, accurate set phrases?'],
+    ['gram','Grammar & sentence variety','Correct and varied structures?'],
+    ['spell','Spelling & punctuation','Few errors?'],
+    ['count','Word count','At least 120 words?'],
+    ['clarity','Overall clarity','Easy to read and understand?']
+  ];
+  var d=document.createElement('div'); host.appendChild(d);
+  state.rubric=state.rubric||{};
+  var html='<div class="card">';
+  CATS.forEach(function(c){
+    html+='<div class="rubric-row"><span class="rl">'+c[1]+'<br><span class="sec-sub">'+c[2]+'</span></span><span class="seg" data-k="'+c[0]+'">'+
+      '<button data-v="1">Needs improvement</button><button data-v="2">Developing</button><button data-v="3">Good</button></span></div>';
+  });
+  html+='<div class="btn-row"><button class="btn" data-a="calc">Calculate result</button></div><div class="feedback" id="rubOut"></div></div>';
+  d.innerHTML=html;
+  d.querySelectorAll('.seg').forEach(function(seg){
+    var k=seg.dataset.k;
+    seg.querySelectorAll('button').forEach(function(b){
+      if(state.rubric[k]==b.dataset.v){ b.classList.add('sel','gsel'); }
+      b.onclick=function(){ seg.querySelectorAll('button').forEach(function(x){x.classList.remove('sel','gsel');}); b.classList.add('sel','gsel'); state.rubric[k]=b.dataset.v; save(); };
+    });
+  });
+  d.querySelector('[data-a="calc"]').onclick=function(){
+    var vals=CATS.map(function(c){return +(state.rubric[c[0]]||0);});
+    if(vals.some(function(v){return v===0;})){ var o=d.querySelector('#rubOut'); o.className='feedback show partial'; o.textContent='Please rate all categories first.'; return; }
+    var sum=vals.reduce(function(a,b){return a+b;},0), max=CATS.length*3, pct=Math.round(sum/max*100);
+    var weak=CATS.filter(function(c){return +state.rubric[c[0]]===1;}).map(function(c){return c[1];});
+    var msg;
+    if(pct>=80) msg='🌟 Strong self-assessment! You feel confident across most areas. Keep practising timed writing to stay sharp.';
+    else if(pct>=60) msg='👍 Good progress. Focus your revision on the areas you rated lower.';
+    else msg='📚 Keep building. Revisit the structure and language sections, then rewrite this letter.';
+    var tips=weak.length?'<br><b>Focus next on:</b> '+weak.join(', ')+'.':'';
+    var o=d.querySelector('#rubOut'); o.className='feedback show '+(pct>=80?'good':pct>=60?'partial':'bad');
+    o.innerHTML='<span class="result-score">Self-assessment: '+sum+' / '+max+' ('+pct+'%)</span><br>'+msg+tips+'<br><span class="sec-sub">This is a personal learning check, not an official VSTEP band score.</span>';
+    state.done['rubric-done']=true; save();
+  };
+});
+/* ===== SECTION 17 — MODEL ANSWER COMPARISON ===== */
+section('s17','Compare','⚖️',17,'Model Answer Comparison','See your letter beside a model answer for the same prompt, then reflect.', function(host){
+  var d=document.createElement('div'); host.appendChild(d);
+  d.innerHTML='<div class="btn-row"><button class="btn" data-a="reveal">👀 Reveal model & compare</button><button class="btn ghost" onclick="goto(\'s14\')">← Back to editor</button></div><div id="cmpOut"></div>';
+  d.querySelector('[data-a="reveal"]').onclick=function(){
+    var p=currentPrompt(); var mine=(state.writing||'').trim();
+    var out=d.querySelector('#cmpOut');
+    var modelHtml=p.model.map(function(s){ return s.c?'<span class="hl '+HL_LABELS[s.c][1]+'">'+esc(s.t)+'</span>':esc(s.t); }).join('');
+    var legend='<div class="legend"><span class="hl-greet">Greeting</span><span class="hl-open">Purpose</span><span class="hl-p1">Point 1</span><span class="hl-p2">Point 2</span><span class="hl-p3">Point 3</span><span class="hl-con">Connector</span><span class="hl-close">Closing</span><span class="hl-sign">Sign-off</span></div>';
+    out.innerHTML='<h3>Prompt: '+p.label+'</h3>'+legend+
+      '<div class="compare-grid">'+
+      '<div><b>📝 Your letter</b> <span class="sec-sub">('+wordCount(mine)+' words)</span><div class="model-box">'+(mine?esc(mine):'<i>You have not written anything yet — go to Section 14.</i>')+'</div></div>'+
+      '<div><b>🌟 Model answer</b><div class="model-box">'+modelHtml+'</div></div>'+
+      '</div>';
+    var refl=document.createElement('div'); Reflection(refl,['Did I answer every point?','Was my tone suitable?','Did I organise my ideas clearly?','Which expressions can I reuse?','What should I improve next time?']); out.appendChild(refl.firstChild);
+    state.done['compare-done']=true; save();
+  };
+});
+
+/* ===== SECTION 18 — ERROR-CORRECTION WORKSHOP ===== */
+section('s18','Errors','🩹',18,'Error-Correction Workshop','Fix twelve common letter-writing mistakes. Type your correction, then reveal the answer and explanation.', function(host){
+  Correct(host,{id:'workshop',sec:'s18',title:'Correct each sentence',intro:'Each sentence has one main problem. Rewrite it correctly.',items:[
+    {wrong:'Hi Mr Director, I wanna complain.',hint:'Wrong greeting + slang.',accept:['Dear Sir or Madam, I am writing to complain.','Dear Sir, I am writing to complain.'],explain:'Wrong greeting and slang in a formal letter → use "Dear Sir or Madam," and "I am writing to complain".'},
+    {wrong:'Yours faithfully, — closing a friendly letter to a friend.',hint:'Wrong tone for the reader.',accept:['Best wishes,','Take care,','Warm regards,'],explain:'"Yours faithfully," is too formal for a friend.'},
+    {wrong:'I’m writing to apply and I don’t have much time. (formal job letter)',hint:'Contractions in a formal letter.',accept:['I am writing to apply and I do not have much time.','I am writing to apply, and I do not have much time.'],explain:'Expand contractions in formal writing: I’m → I am, don’t → do not.'},
+    {wrong:'I am writing about the course. (You must also thank AND give feedback.)',hint:'A missing prompt point / weak purpose.',accept:['I am writing to thank the department and to give my feedback on the course.','I am writing to express my gratitude for the course and to provide feedback.'],explain:'State both purposes so every prompt point is covered.'},
+    {wrong:'Hello. I want job.',hint:'Weak opening + missing article.',accept:['I am writing to apply for the job.','I am writing to apply for the position.'],explain:'Use a clear opening and the article: "the job".'},
+    {wrong:'See ya! — ending a letter to a company manager.',hint:'Inappropriate sign-off.',accept:['Best regards,','Sincerely,','Yours faithfully,'],explain:'Use a formal sign-off for a manager.'},
+    {wrong:'And the bus is late. And it is full. And I am angry.',hint:'Repeated basic connector.',accept:['The bus is late and overcrowded, which makes passengers frustrated.','The bus is often late and full, so passengers become frustrated.'],explain:'Avoid repeating "And"; combine ideas with varied connectors.'},
+    {wrong:'Because the timetable was wrong.',hint:'Sentence fragment.',accept:['I missed the bus because the timetable was wrong.','This happened because the timetable was wrong.'],explain:'A "because" clause needs a main clause — this is a fragment.'},
+    {wrong:'The service is bad passengers are angry the buses are late.',hint:'Run-on sentence.',accept:['The service is bad, so passengers are angry because the buses are late.','The service is bad. Passengers are angry because the buses are late.'],explain:'Split or link the clauses with punctuation and connectors.'},
+    {wrong:'Please you send me the details?',hint:'Incorrect polite-request structure.',accept:['Could you please send me the details?','Would it be possible to send me the details?'],explain:'Use "Could you please + base verb?".'},
+    {wrong:'I am writing to apply for position of assistant.',hint:'Missing article.',accept:['I am writing to apply for the position of assistant.'],explain:'Use "the position of assistant".'},
+    {wrong:'thank you for you’re consideration',hint:'Spelling, punctuation & capital letter.',accept:['Thank you for your consideration.'],explain:'"you’re" → "your"; add a capital T and a full stop.'}
+  ]});
+});
+/* ===== SECTION 19 — FINAL REVIEW ===== */
+section('s19','Review','🔁',19,'Final Review','Tap each card to expand the key points before your final quiz.', function(host){
+  var items=[
+    ['👔 Formal vs informal style','Friends/family → informal (contractions OK, "Dear + first name,", warm sign-offs). Managers/deans/officials/customers → formal (no contractions, "Dear Sir or Madam,", "Best regards,").'],
+    ['🏗️ The 7-part structure','Greeting → Opening/purpose → Body 1 → Body 2 → Body 3 → Polite closing → Sign-off.'],
+    ['🎯 Six formal purposes','Gratitude, complaint, inquiry/request, responding with information, apology, job application — each has its own opening line.'],
+    ['🚪 Useful openings','"I hope this letter finds you well. I am writing to…" (formal); "It’s always nice to hear from you…" (informal).'],
+    ['🔗 Connectors','To begin with, · Furthermore, · In addition, · Besides that, · However, · Regarding, · Last but not least,'],
+    ['👋 Closings & sign-offs','"Thank you for your consideration." / "I look forward to hearing from you." → Best regards, / Yours faithfully,'],
+    ['✍️ 120-word minimum','Write at least 120 words — add a supporting detail to each point.'],
+    ['⏱️ 20-minute plan','~2 min plan · ~15 min write · ~3 min check.'],
+    ['✅ Answer every point','Examiners check that every bullet point is addressed.'],
+    ['📑 One point per paragraph','Keep each body paragraph focused on one main point.']
+  ];
+  var d=document.createElement('div'); host.appendChild(d);
+  d.innerHTML=items.map(function(it,i){return '<div class="card" style="cursor:pointer" data-i="'+i+'"><b>'+it[0]+'</b> <span class="sec-sub" style="float:right">＋</span><div class="explain" style="display:none;margin-top:8px">'+it[1]+'</div></div>';}).join('');
+  d.querySelectorAll('.card').forEach(function(c){ c.onclick=function(){ var ex=c.querySelector('.explain'); var open=ex.style.display==='block'; ex.style.display=open?'none':'block'; c.querySelector('span').textContent=open?'＋':'－'; }; });
+  block(host,'', '<div class="center" style="margin-top:16px"><button class="btn" onclick="goto(\'s20\')">Take the Final Quiz →</button></div>');
+});
+/* ===== SECTION 20 — FINAL QUIZ ===== */
+section('s20','Final Quiz','🏆',20,'Final Quiz','16 questions covering everything. Questions and options are shuffled each time.', function(host){
+  FinalQuiz(host,[
+    {q:'You are writing to a <b>university dean</b>. This letter is…',options:['formal','informal'],correct:0,explain:'A dean requires a formal, professional tone.'},
+    {q:'You are writing to your <b>penfriend</b>. This letter is…',options:['informal','formal'],correct:0,explain:'A penfriend is a personal contact → informal.'},
+    {q:'A letter that reports poor bus service has the purpose of…',options:['complaining','apologising','applying for a job'],correct:0,explain:'Reporting problems = a complaint letter.'},
+    {q:'Which is the purpose "I am writing to apply for the position of…"?',options:['Job application','Apology','Gratitude'],correct:0,explain:'That opening applies for a job.'},
+    {q:'Best greeting when you do NOT know the reader’s name:',options:['Dear Sir or Madam,','Dear Jack,','Hi there,'],correct:0,explain:'Use "Dear Sir or Madam," for an unknown name.'},
+    {q:'Choose the best formal opening:',options:['I am writing to inquire about the course.','Hiya, wanna ask about the course.','Gimme info on the course.'],correct:0,explain:'Formal and clear.'},
+    {q:'Which is a formal connector?',options:['Furthermore,','By the way,','Anyway,'],correct:0,explain:'"Furthermore," is formal.'},
+    {q:'Best sign-off for a formal letter to a manager:',options:['Best regards,','Take care,','See ya,'],correct:0,explain:'"Best regards," is professional.'},
+    {q:'Choose the correct order of a letter:',options:['Greeting → Opening → Body → Closing → Sign-off','Opening → Greeting → Sign-off → Body','Body → Greeting → Opening → Closing'],correct:0,explain:'Greeting first, then opening, body, closing, sign-off.'},
+    {q:'Which sentence is correct?',options:['Could you please send the report?','Could you please to send the report?','Please you send the report?'],correct:0,explain:'"Could you please + base verb".'},
+    {q:'Fix the formal letter: choose the correct form.',options:['I do not have much time.','I don’t have much time.','I dont have much time.'],correct:0,explain:'Formal letters avoid contractions.'},
+    {q:'A typical Task 1 prompt requires you to answer…',options:['every bullet point','only the first point','any one point'],correct:0,explain:'You must address every point.'},
+    {q:'The minimum word count is…',options:['120 words','80 words','200 words'],correct:0,explain:'At least 120 words.'},
+    {q:'Complete: "I look forward ___ from you."',options:['to hearing','to hear','hearing'],correct:0,explain:'"look forward to + -ing".'},
+    {q:'Complete: "Thank you for your ___."',options:['consideration','considering','considerate'],correct:0,explain:'The fixed phrase is "your consideration".'},
+    {q:'Which closing best fits an informal letter to a friend?',options:['Take care and keep me updated!','Yours faithfully,','Thank you for your consideration.'],correct:0,explain:'Warm and personal → informal.'}
+  ]);
+});
+/* ===== SECTION 21 — LESSON SUMMARY & WRITING TIPS ===== */
+section('s21','Summary','📖',21,'Lesson Summary &amp; Writing Tips','Everything you need on one page — keep this open while you practise.', function(host){
+  block(host,'🗝️ Key expressions', function(d){
+    d.innerHTML='<div class="grid2">'+
+      '<div class="card"><b>Informal</b><ul class="clean"><li>Dear [first name],</li><li>It’s always nice to hear from you.</li><li>To answer your first question,…</li><li>As for… / Speaking of…</li><li>Take care and keep me updated!</li><li>Best wishes,</li></ul></div>'+
+      '<div class="card"><b>Formal</b><ul class="clean"><li>Dear Sir or Madam,</li><li>I hope this letter finds you well.</li><li>I am writing to…</li><li>To begin with, / Furthermore, / Last but not least,</li><li>Thank you for your consideration.</li><li>Best regards, / Yours faithfully,</li></ul></div>'+
+      '</div>';
+  });
+  block(host,'🎯 Six formal purposes', '<div class="chip-pool">'+['Express gratitude','Complain / report a problem','Inquire / request information','Respond with information','Apologise','Apply for a job'].map(function(x){return '<span class="pill f" style="padding:6px 14px;font-size:.85rem">'+x+'</span>';}).join(' ')+'</div>');
+  block(host,'🔗 Useful connectors', '<div class="chip-pool">'+['To begin with,','Furthermore,','In addition,','Besides that,','However,','Regarding,','As for,','Last but not least,','As a result,','Therefore,'].map(function(x){return '<span class="pill body" style="padding:6px 12px;font-size:.82rem">'+x+'</span>';}).join(' ')+'</div>');
+  block(host,'🏗️ Recommended structure', '<div class="card">Greeting → Opening &amp; purpose → Body 1 (point 1) → Body 2 (point 2) → Body 3 (point 3) → Polite closing → Sign-off</div>');
+  block(host,'✅ Final exam checklist', function(d){
+    var tips=['Identify the reader before writing.','Decide whether the tone is formal or informal.','Underline every prompt point.','Plan before you write.','Use one body paragraph for each main point.','Write at least 120 words.','Leave time to check grammar, spelling, punctuation and tone.','Make sure every prompt point has been answered.'];
+    d.innerHTML='<div class="card"><ul class="clean">'+tips.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  });
+  block(host,'', '<div class="center"><button class="btn" onclick="goto(\'s22\')">Finish &amp; see my results →</button></div>');
+});
+
+/* ===== SECTION 22 — COMPLETION SCREEN ===== */
+section('s22','Finish','🎓',22,'Completion Screen','Your progress at a glance.', function(host){
+  var d=document.createElement('div'); host.appendChild(d);
+  window._renderDone=function(){
+    var t=totals(); var scorePct=t.m?Math.round(t.e/t.m*100):0;
+    var doneCount=0,totalUnits=TOTAL_ACTIVITIES||1; for(var k in activityRegistry){ if(state.done[k]) doneCount++; }
+    var lessonPct=Math.round(doneCount/totalUnits*100);
+    var quiz=(state.quizPct!=null)?state.quizPct+'%':'—';
+    var writeWords=wordCount(state.writing||''); var writeTasks=writeWords>=120?1:0;
+    // areas to review: sections with completed activities averaging <60%
+    var review=[];
+    SECTIONS.forEach(function(sec){
+      var ids=SECTION_ACTIVITIES[sec.id]; if(!ids||!ids.length) return;
+      var e=0,m=0,any=false; ids.forEach(function(id){ if(state.scores[id]){ e+=state.scores[id].e; m+=state.scores[id].m; any=true; } });
+      if(any && m>0 && (e/m)<0.6) review.push(sec.title2);
+    });
+    var msg;
+    if(scorePct>=80&&lessonPct>=80) msg='Outstanding work — you are ready to practise full timed letters with confidence! 🌟';
+    else if(lessonPct>=50) msg='Great effort! Revisit any weaker areas, then keep practising timed writing.';
+    else msg='Good start! Work through more sections to strengthen your skills.';
+    d.innerHTML='<div class="done-hero"><div class="big">🎓</div><div class="confetti">🎉✨🎊</div>'+
+      '<h2 style="margin:8px 0">Well done, writer!</h2><p class="sec-sub">'+msg+'</p></div>'+
+      '<div class="stat-cards">'+
+        '<div class="stat-card"><div class="n">'+t.e+'/'+t.m+'</div><div class="l">Activity score</div></div>'+
+        '<div class="stat-card"><div class="n">'+scorePct+'%</div><div class="l">Score accuracy</div></div>'+
+        '<div class="stat-card"><div class="n">'+lessonPct+'%</div><div class="l">Lesson completed</div></div>'+
+        '<div class="stat-card"><div class="n">'+quiz+'</div><div class="l">Final quiz</div></div>'+
+        '<div class="stat-card"><div class="n">'+writeTasks+'</div><div class="l">Writing tasks (≥120w)</div></div>'+
+      '</div>'+
+      '<div class="callout '+(review.length?'':'tip')+'"><b>'+(review.length?'📌 Areas to review:':'✅ No weak areas detected — nicely balanced!')+'</b> '+(review.length?review.join(', ')+'.':'')+'</div>'+
+      '<div class="btn-row center" style="justify-content:center"><button class="btn" onclick="goto(\'s14\')">✍️ Practice Another Letter</button><button class="btn ghost" onclick="resetLesson()">↺ Restart Lesson</button></div>';
+  };
+  window._renderDone();
+});
+/*SECS*/
+}
+/* ---- Highlighted model answer ---- */
+var HL_LABELS={greet:['Greeting','hl-greet'],open:['Opening / purpose','hl-open'],p1:['Point 1','hl-p1'],p2:['Point 2','hl-p2'],p3:['Point 3','hl-p3'],con:['Connector','hl-con'],close:['Closing','hl-close'],sign:['Sign-off','hl-sign'],vocab:['Useful vocabulary','hl-vocab']};
+function ModelAnswer(host, spec){
+  // spec:{id, title, wordnote, segments:[{c,fn,t}], collapsed}
+  var wrap=document.createElement('div'); wrap.className='card'; wrap.style.background='#fffef9';
+  var used={}; spec.segments.forEach(function(s){ if(s.c) used[s.c]=true; });
+  var legend='<div class="legend">'+Object.keys(used).map(function(c){return '<span class="'+HL_LABELS[c][1]+'">'+HL_LABELS[c][0]+'</span>';}).join('')+'</div>';
+  var wc=0; spec.segments.forEach(function(s){ wc+= (s.t.trim().match(/\S+/g)||[]).length; });
+  var body=spec.segments.map(function(s){
+    if(s.c) return '<span class="hl '+HL_LABELS[s.c][1]+'" data-fn="'+esc(s.fn||HL_LABELS[s.c][0])+'" tabindex="0">'+esc(s.t)+'</span>';
+    return esc(s.t);
+  }).join('');
+  wrap.innerHTML='<div class="btn-row" style="margin-top:0">'+
+    '<button class="btn sm" data-a="toggle">👁 Show model answer</button>'+
+    '<button class="btn sm ghost hide" data-a="hl">🎨 Hide highlights</button>'+
+    '<button class="btn sm gray hide" data-a="copy">⧉ Copy</button>'+
+    '<span class="sec-sub hide" data-a="wc" style="margin-left:auto">📝 '+wc+' words</span></div>'+
+    '<div class="model-wrap hidden">'+legend+'<div class="model-box">'+body+'</div>'+
+    '<div class="feedback" data-a="fnbox" style="margin-top:8px"></div>'+
+    '<p class="sec-sub">💡 Click any highlighted phrase to see its function.</p></div>';
+  var mw=wrap.querySelector('.model-wrap'), box=wrap.querySelector('.model-box'), fnbox=wrap.querySelector('[data-a="fnbox"]');
+  wrap.querySelector('[data-a="toggle"]').onclick=function(){
+    var hidden=mw.classList.toggle('hidden'); this.innerHTML=hidden?'👁 Show model answer':'🙈 Hide model answer';
+    wrap.querySelectorAll('[data-a="hl"],[data-a="copy"],[data-a="wc"]').forEach(function(b){b.classList.toggle('hide',hidden);});
+    if(!hidden){ state.done['model-'+spec.id]=true; save(); }
+  };
+  wrap.querySelector('[data-a="hl"]').onclick=function(){ var off=box.classList.toggle('hl-off'); this.innerHTML=off?'🎨 Show highlights':'🎨 Hide highlights'; };
+  wrap.querySelector('[data-a="copy"]').onclick=function(){ copyText(spec.segments.map(function(s){return s.t;}).join(''), this); };
+  box.querySelectorAll('.hl').forEach(function(sp){ sp.onclick=sp.onkeypress=function(e){ if(e.type==='keypress'&&e.key!=='Enter')return; fnbox.className='feedback show good'; fnbox.innerHTML='<b>Function:</b> '+sp.dataset.fn+' &nbsp; <span class="sec-sub">“'+esc(sp.textContent.trim())+'”</span>'; }; });
+  host.appendChild(wrap); return wrap;
+}
+/* ---- Reflection questions (self-check, not graded) ---- */
+function Reflection(host, qs){
+  var d=document.createElement('div'); d.className='card';
+  d.innerHTML='<b>🤔 Reflection</b><div class="checklist" style="margin-top:6px">'+qs.map(function(q){return '<label><input type="checkbox"> '+q+'</label>';}).join('')+'</div>';
+  host.appendChild(d); return d;
+}
+/* ---- Full letter-type card generator ---- */
+function LetterType(host, t){
+  var card=document.createElement('div'); card.className='card'; card.style.borderLeft='5px solid var(--brand)';
+  card.innerHTML='<h3 style="margin-top:0">'+t.title+'</h3>'+
+    '<div class="callout note"><b>Task:</b> '+t.context+'<ul class="clean" style="margin:8px 0">'+t.bullets.map(function(b){return '<li>'+b+'</li>';}).join('')+'</ul></div>';
+  host.appendChild(card);
+  MCQ(card,{id:t.key+'-purpose',sec:'s8',title:'What is the purpose of this letter?',questions:[
+    {q:'The main purpose is to…',options:t.purposeOpts,correct:t.purposeCorrect,explain:t.purposeExplain}]});
+  MCQ(card,{id:t.key+'-tone',sec:'s8',title:'What tone is required?',questions:[
+    {q:'Which tone should you use?',options:['Formal and professional','Friendly and informal'],correct:0,explain:'You are writing to '+t.reader+', so use a formal, professional tone.'}]});
+  block(card,'📝 Plan your content', function(d){
+    d.innerHTML='<div class="card" style="background:#fff">'+t.bullets.map(function(b,i){return '<div class="field"><label>Point '+(i+1)+': '+b+'</label><textarea rows="2" data-k="'+t.key+'_p'+i+'" placeholder="Your ideas..."></textarea></div>';}).join('')+'</div>';
+    d.querySelectorAll('textarea').forEach(function(ta){ var k=ta.dataset.k; if(state.plan[k])ta.value=state.plan[k]; ta.oninput=function(){state.plan[k]=ta.value;save();}; });
+  });
+  MCQ(card,{id:t.key+'-open',sec:'s8',title:'Choose the best opening',questions:[
+    {q:'Which opening best fits this task?',options:t.openOpts,correct:t.openCorrect,explain:t.openExplain}]});
+  block(card,'📚 Useful vocabulary & collocations', '<div class="chip-pool">'+t.vocab.map(function(v){return '<span class="classify-item" style="cursor:default"><span class="label" style="min-width:auto">'+v+'</span></span>';}).join('')+'</div>');
+  block(card,'🔗 Useful connectors', '<div class="chip-pool">'+t.connectors.map(function(c){return '<span class="pill body" style="font-size:.82rem;padding:5px 12px">'+c+'</span>';}).join(' ')+'</div>');
+  block(card,'🔀 Order the paragraphs', '');
+  Order(card,{id:t.key+'-order',sec:'s8',intro:'Put this '+t.short+' letter in the correct order.',items:t.orderItems});
+  block(card,'🌟 Model answer (≥120 words)', '');
+  ModelAnswer(card,{id:t.key+'-model',segments:t.model});
+  block(card,'🧪 Self-check quiz', '');
+  MCQ(card,{id:t.key+'-quiz',sec:'s8',title:'Quick self-check',questions:t.quiz});
+}
+/* ---- Flashcards ---- */
+function Flashcards(host, cards){
+  var i=0; var order=cards.map(function(_,ix){return ix;});
+  var wrap=document.createElement('div');
+  wrap.innerHTML='<div class="flash-stage"><div class="flash" id="flashCard">'+
+    '<div class="flash-face flash-front"><div class="word"></div><div class="hint">Tap to flip</div><div class="hint" style="margin-top:12px">🔊 use the speaker below</div></div>'+
+    '<div class="flash-face flash-back"></div></div></div>'+
+    '<div class="flash-ctrl">'+
+    '<button class="btn sm ghost" data-a="prev">← Prev</button>'+
+    '<span class="flash-count"></span>'+
+    '<button class="btn sm ghost" data-a="next">Next →</button></div>'+
+    '<div class="flash-ctrl">'+
+    '<button class="btn sm gray" data-a="speak">🔊 Say it</button>'+
+    '<button class="btn sm gray" data-a="shuffle">🔀 Shuffle</button>'+
+    '<button class="btn sm" data-a="learn">✓ Mark as learned</button></div>';
+  host.appendChild(wrap);
+  var card=wrap.querySelector('#flashCard'), front=wrap.querySelector('.flash-front .word'), back=wrap.querySelector('.flash-back'), count=wrap.querySelector('.flash-count');
+  function cur(){ return cards[order[i]]; }
+  function draw(){
+    card.classList.remove('flipped');
+    var c=cur(); front.textContent=c.front;
+    back.innerHTML='<div class="row"><span class="k">Meaning</span> '+c.def+'</div>'+
+      '<div class="row"><span class="k">🇻🇳</span> '+c.vi+'</div>'+
+      '<div class="row"><span class="k">Function</span> '+c.fn+'</div>'+
+      '<div class="row"><span class="k">Example</span> '+c.ex+'</div>';
+    count.textContent=(i+1)+' / '+cards.length;
+    var learned=(state.learned||[]).indexOf(c.front)>=0;
+    card.classList.toggle('learned', learned);
+    wrap.querySelector('[data-a="learn"]').textContent=learned?'✓ Learned':'✓ Mark as learned';
+  }
+  card.onclick=function(){ card.classList.toggle('flipped'); };
+  wrap.querySelector('[data-a="prev"]').onclick=function(){ i=(i-1+cards.length)%cards.length; draw(); };
+  wrap.querySelector('[data-a="next"]').onclick=function(){ i=(i+1)%cards.length; draw(); };
+  wrap.querySelector('[data-a="shuffle"]').onclick=function(){ order=shuffle(order); i=0; draw(); toast('Shuffled!'); };
+  wrap.querySelector('[data-a="speak"]').onclick=function(e){ e.stopPropagation(); speak(cur().front); };
+  wrap.querySelector('[data-a="learn"]').onclick=function(){ state.learned=state.learned||[]; var f=cur().front; var ix=state.learned.indexOf(f); if(ix>=0)state.learned.splice(ix,1); else state.learned.push(f); save(); draw(); };
+  draw();
+  return wrap;
+}
+/* ---- Writing prompts (shared by editor, checks & comparison) ---- */
+var WRITING_PROMPTS=[
+  {id:'w_informal',label:'Informal — Holidays (penfriend)',tone:'Informal',
+   points:['Do people celebrate Christmas in Vietnam?','What holidays are celebrated in Vietnam?','Your favourite holiday and how you celebrate it'],
+   model:[{c:'greet',t:'Dear Jack,'},{t:'\n\n'},{c:'open',t:'I hope this letter finds you well. It’s always nice to hear from you, and I’m happy to answer your questions!'},{t:'\n\n'},{c:'con',t:'To answer your first question,'},{c:'p1',t:' yes, we do celebrate Christmas, but it is not a public holiday, so most people still work. In big cities there are lovely decorations everywhere.'},{t:'\n\n'},{c:'con',t:'As for'},{c:'p2',t:' our holidays, the most important is Tet, the Lunar New Year, when families gather and cook traditional food. We also enjoy the Mid-Autumn Festival with lanterns and mooncakes.'},{t:'\n\n'},{c:'con',t:'Speaking of holidays,'},{c:'p3',t:' my favourite is Tet because it is all about family and new beginnings. We make sticky rice cakes and decorate our home with flowers.'},{t:'\n\n'},{c:'close',t:'Looking forward to hearing from you soon. Take care and keep me updated!'},{t:'\n\n'},{c:'sign',t:'Best wishes,'}]},
+  {id:'w_feedback',label:'Formal — Feedback & thanks (dean)',tone:'Formal',
+   points:['Express thanks','What you liked','What you did not like','Suggest a change / future course'],
+   model:[{c:'greet',t:'Dear Sir or Madam,'},{t:'\n\n'},{c:'open',t:'I hope this letter finds you well. I am writing to express my sincere gratitude for the training course and to provide my feedback.'},{t:'\n\n'},{c:'con',t:'To begin with,'},{c:'p1',t:' I truly enjoyed the course. The trainers were knowledgeable and the practical activities were very useful.'},{t:'\n\n'},{c:'con',t:'However,'},{c:'p2',t:' the course was quite short, so some topics felt rushed, and the room was often crowded.'},{t:'\n\n'},{c:'con',t:'Regarding improvements,'},{c:'p3',t:' I would suggest extending the course and offering an advanced follow-up course in the future.'},{t:'\n\n'},{c:'close',t:'Thank you for taking the time to read my feedback.'},{t:'\n\n'},{c:'sign',t:'Best regards,'}]},
+  {id:'w_request',label:'Formal — Request a course (manager)',tone:'Formal',
+   points:['Course name, organiser, duration, format, topics','Why it is useful','How you will manage your work'],
+   model:[{c:'greet',t:'Dear Ms Lan,'},{t:'\n\n'},{c:'open',t:'I hope this letter finds you well. I am writing to request permission to attend a training course on short-video advertising.'},{t:'\n\n'},{c:'con',t:'To begin with,'},{c:'p1',t:' the course, “Short-Video Marketing Pro”, is organised by the Digital Skills Academy. It lasts two weeks online and covers filming and editing.'},{t:'\n\n'},{c:'con',t:'Furthermore,'},{c:'p2',t:' it would help me create more engaging advertisements and attract more clients for our agency.'},{t:'\n\n'},{c:'con',t:'Last but not least,'},{c:'p3',t:' I will complete my daily tasks before each session and ask a colleague to cover urgent matters.'},{t:'\n\n'},{c:'close',t:'Thank you for considering my request. I look forward to hearing from you.'},{t:'\n\n'},{c:'sign',t:'Sincerely,'}]},
+  {id:'w_complaint',label:'Formal — Complaint (bus company)',tone:'Formal',
+   points:['Describe the problems','How they affect passengers','Suggest improvements'],
+   model:[{c:'greet',t:'Dear Sir or Madam,'},{t:'\n\n'},{c:'open',t:'I hope this letter finds you well. I am writing to report the problems regarding the public bus system in my area.'},{t:'\n\n'},{c:'con',t:'To begin with,'},{c:'p1',t:' the buses are often late or do not arrive, and the timetables are out of date.'},{t:'\n\n'},{c:'con',t:'Besides that,'},{c:'p2',t:' these problems affect passengers badly, as many arrive late for work and the buses are overcrowded.'},{t:'\n\n'},{c:'con',t:'Last but not least,'},{c:'p3',t:' I would suggest adding more buses at rush hour and updating the timetables regularly.'},{t:'\n\n'},{c:'close',t:'Thank you for reading this letter. Please do not hesitate to contact me.'},{t:'\n\n'},{c:'sign',t:'Yours faithfully,'}]},
+  {id:'w_job',label:'Formal — Job application (lifeguard)',tone:'Formal',
+   points:['Experience and qualifications','Why you are suitable','What you contribute'],
+   model:[{c:'greet',t:'Dear Sir or Madam,'},{t:'\n\n'},{c:'open',t:'I hope this letter finds you well. I am writing to apply for the position of lifeguard assistant advertised for September.'},{t:'\n\n'},{c:'con',t:'To begin with,'},{c:'p1',t:' I hold a first-aid certificate and last summer I worked as a pool attendant, supervising swimmers.'},{t:'\n\n'},{c:'con',t:'Furthermore,'},{c:'p2',t:' I am suitable because I am calm, responsible and fit, and I react quickly in an emergency.'},{t:'\n\n'},{c:'con',t:'Last but not least,'},{c:'p3',t:' I can contribute to your team as a good communicator who helps visitors stay safe.'},{t:'\n\n'},{c:'close',t:'Thank you for considering my application. I look forward to hearing from you.'},{t:'\n\n'},{c:'sign',t:'Yours faithfully,'}]},
+  {id:'w_apology',label:'Formal — Apology (wrong reports)',tone:'Formal',
+   points:['Apologise','How the mistake happened','How you will fix and prevent it'],
+   model:[{c:'greet',t:'Dear Sir or Madam,'},{t:'\n\n'},{c:'open',t:'I hope this letter finds you well. I am writing to apologise sincerely for sending the wrong reports to our client.'},{t:'\n\n'},{c:'con',t:'To explain how this happened,'},{c:'p1',t:' the files had very similar names and I attached the wrong one while rushing to meet a deadline.'},{t:'\n\n'},{c:'con',t:'To make up for it,'},{c:'p2',t:' I have already sent the correct quarterly summaries with a short apology.'},{t:'\n\n'},{c:'con',t:'To prevent this again,'},{c:'p3',t:' I will rename files clearly and double-check every attachment before sending.'},{t:'\n\n'},{c:'close',t:'Once again, please accept my sincere apologies.'},{t:'\n\n'},{c:'sign',t:'Best regards,'}]},
+  {id:'w_reply',label:'Formal — Reply to inquiry (furniture)',tone:'Formal',
+   points:['Product details','Discount policy','Invite further questions'],
+   model:[{c:'greet',t:'Dear Madam,'},{t:'\n\n'},{c:'open',t:'I hope this letter finds you well. I am writing to provide information about the single bed and wardrobe, and about student discounts.'},{t:'\n\n'},{c:'con',t:'To begin with,'},{c:'p1',t:' the single bed is solid pine at 3,500,000 VND, and the three-door wardrobe is 4,200,000 VND.'},{t:'\n\n'},{c:'con',t:'Regarding discounts,'},{c:'p2',t:' we offer a 10% student discount with a valid student card.'},{t:'\n\n'},{c:'con',t:'Finally,'},{c:'p3',t:' you are welcome to visit our showroom to see the furniture in person.'},{t:'\n\n'},{c:'close',t:'Should you have further questions, please do not hesitate to contact me.'},{t:'\n\n'},{c:'sign',t:'Best regards,'}]}
+];
+function currentPrompt(){ return WRITING_PROMPTS.filter(function(p){return p.id===state.writePrompt;})[0]||WRITING_PROMPTS[0]; }
+function wordCount(s){ return (s.trim().match(/[A-Za-z0-9’'\-]+/g)||[]).length; }
+function paraCount(s){ return s.trim()?s.trim().split(/\n\s*\n/).filter(function(p){return p.trim();}).length:0; }
+
+/* ---- Timer ---- */
+var TIMER={ total:20*60, left:20*60, id:null, running:false, els:[] };
+function timerFmt(sec){ var m=Math.floor(sec/60), s=sec%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+function timerRender(){ TIMER.els.forEach(function(el){ el.textContent=timerFmt(TIMER.left); el.classList.toggle('low', TIMER.left<=60); }); }
+function timerStart(){ if(TIMER.running)return; TIMER.running=true; TIMER.id=setInterval(function(){ TIMER.left--; if(TIMER.left<=0){ TIMER.left=0; timerStop(); toast('⏰ Time is up!'); } timerRender(); },1000); }
+function timerStop(){ TIMER.running=false; clearInterval(TIMER.id); }
+function timerReset(){ timerStop(); TIMER.left=TIMER.total; timerRender(); }
+/* ---- Final Quiz (single score, bands, randomised) ---- */
+function FinalQuiz(host, questions){
+  registerActivity('final-quiz', questions.length); tagActivity('s20','final-quiz');
+  var el=document.createElement('div'); el.className='activity'; host.appendChild(el);
+  function build(){
+    var qs=shuffle(questions);
+    el._qs=qs.map(function(q){ var order=shuffle(q.options.map(function(_,i){return i;})); return {q:q,order:order}; });
+    var html='<div class="q-head"><span class="badge">Final Quiz</span> '+questions.length+' questions — good luck!</div>';
+    el._qs.forEach(function(item,qi){
+      var q=item.q;
+      html+='<div class="qitem" data-qi="'+qi+'"><div class="qtext">'+(qi+1)+'. '+q.q+'</div><div class="opts">';
+      item.order.forEach(function(oi){ html+='<label class="opt"><input type="radio" name="fq-'+qi+'" value="'+oi+'"><span>'+q.options[oi]+'</span></label>'; });
+      html+='</div></div>';
+    });
+    html+='<div class="btn-row"><button class="btn" data-a="submit">Submit quiz</button><button class="btn ghost hide" data-a="retry">Try again</button></div><div class="feedback"></div>';
+    el.innerHTML=html;
+    el.querySelector('[data-a="submit"]').onclick=grade;
+    el.querySelector('[data-a="retry"]').onclick=build;
+  }
+  function grade(){
+    var earned=0, total=el._qs.length;
+    el._qs.forEach(function(item,qi){
+      var q=item.q; var sel=el.querySelector('input[name="fq-'+qi+'"]:checked'); var val=sel?+sel.value:-1; var ok=val===q.correct;
+      if(ok)earned++;
+      el.querySelectorAll('[data-qi="'+qi+'"] .opt').forEach(function(opt){ var v=+opt.querySelector('input').value; opt.classList.add('locked'); opt.querySelector('input').disabled=true; if(v===q.correct)opt.classList.add('correct'); else if(opt.querySelector('input').checked)opt.classList.add('wrong'); });
+      var qit=el.querySelector('[data-qi="'+qi+'"]'); var ex=document.createElement('div'); ex.className='explain'; ex.innerHTML='<b>'+(ok?'✓ Correct.':'✗ Not quite.')+'</b> '+(q.explain||''); qit.appendChild(ex);
+    });
+    var pct=Math.round(earned/total*100);
+    setScore('final-quiz', earned, total);
+    state.quizPct=pct; state.done['final-quiz']=true; save();
+    var band, cls;
+    if(pct>=80){ band='🎉 '+pct+'% — Ready for timed writing practice!'; cls='good'; }
+    else if(pct>=60){ band='👍 '+pct+'% — Good progress; review your weaker areas.'; cls='partial'; }
+    else { band='📚 '+pct+'% — Review the structures and language bank before trying again.'; cls='bad'; }
+    var fb=el.querySelector('.feedback'); fb.className='feedback show '+cls;
+    fb.innerHTML='<span class="result-score">You scored '+earned+' / '+total+' ('+pct+'%).</span><br>'+band;
+    el.querySelector('[data-a="submit"]').classList.add('hide'); el.querySelector('[data-a="retry"]').classList.remove('hide');
+    if(el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  build();
+}
+/*EXTRA-JS*/
+
+var _INITED=false;
+function initLesson(){ if(_INITED)return; _INITED=true; load(); defineSections(); buildAll(); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', initLesson);
+else initLesson();
+</script>
+</body>
+</html>
